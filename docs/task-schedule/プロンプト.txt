@@ -1,0 +1,156 @@
+このCSVは「冷蔵庫食材レスキューアプリ」の開発タスク一覧です。
+Excelでチケット管理・工程管理しやすいブックに整形してください。
+
+前提:
+- 今回のMVPではスマホ対応・レスポンシブ対応は予定していません。
+- 画面確認はPC幅を対象にしてください。
+- Priority は A が最優先、B は余裕がある場合の追加改善です。
+- Feature は機能カテゴリです。Feature の番号順に並べると、開発順が分かるようになっています。
+- Area は作業領域です。backend, frontend, db, test, docs のどれかです。
+
+CSVの列:
+- ID: チケットID
+- Priority: 優先度。Aを最優先、Bはバッファ
+- Feature: 機能カテゴリ
+- Area: 作業領域
+- Phase: 開発段階
+- Title: タスク名
+- Owner: 担当者
+- Estimate: 見積日数
+- Period: 作業予定期間
+- DependsOn: 依存チケット
+- Labels: GitHub Issue用ラベル
+- Acceptance: 受入条件
+
+やってほしいこと:
+
+1. CSVの内容を「Tickets」という名前のテーブルにしてください。
+
+2. Tickets テーブルに以下の列を追加してください。
+   - Status
+   - Start
+   - End
+   - IssueUrl
+   - Notes
+
+3. Status はドロップダウンにしてください。
+   選択肢:
+   - Backlog
+   - Ready
+   - In Progress
+   - Review
+   - QA
+   - Done
+   - Blocked
+
+4. Status の初期値はすべて Backlog にしてください。
+
+5. 行の並び順は次のルールにしてください。
+   1. Priority が A のタスク
+   2. Priority が B のタスク
+   3. 同じ Priority の中では Feature の昇順
+   4. 同じ Feature の中では Phase の昇順
+   5. 同じ Phase の中では ID の昇順
+
+6. Feature ごとに見やすくグルーピングしてください。
+   可能であれば、Feature の変わり目が分かるように罫線や薄い背景色を付けてください。
+
+7. Area が一目で分かるように色分けしてください。
+   推奨:
+   - backend: 青系
+   - frontend: 緑系
+   - db: 紫系
+   - test: オレンジ系
+   - docs: グレー系
+
+8. Priority も条件付き書式で目立たせてください。
+   - A: 濃い赤または強めの色
+   - B: 薄い色
+
+9. DependsOn と Acceptance は長文なので、折り返し表示にしてください。
+   列幅も読みやすく調整してください。
+
+10. ヘッダー行を固定し、フィルターを有効にしてください。
+
+11. 「FeatureSummary」シートを作成してください。
+    Feature ごとに以下を集計してください。
+    - チケット数
+    - 見積日数合計
+    - Priority A 件数
+    - Priority B 件数
+    - backend 件数
+    - frontend 件数
+    - db 件数
+    - test 件数
+    - docs 件数
+    - Done 件数
+    - 進捗率
+
+12. 「AreaSummary」シートを作成してください。
+    Area ごとに以下を集計してください。
+    - チケット数
+    - 見積日数合計
+    - Status別件数
+    - 進捗率
+
+13. 「OwnerSummary」シートを作成してください。
+    Owner ごとに以下を集計してください。
+    - チケット数
+    - 見積日数合計
+    - Status別件数
+    - 進捗率
+
+14. 「PhaseSummary」シートを作成してください。
+    Phase ごとに以下を集計してください。
+    - チケット数
+    - 見積日数合計
+    - Priority A 件数
+    - Priority B 件数
+    - Done 件数
+    - 進捗率
+
+15. 「Dashboard」シートを作成してください。
+    以下を見やすく表示してください。
+    - 全チケット数
+    - Priority A 件数
+    - Priority B 件数
+    - Done 件数
+    - Blocked 件数
+    - 全体進捗率
+    - Feature別チケット数グラフ
+    - Area別チケット数グラフ
+    - Status別件数グラフ
+    - Owner別見積日数グラフ
+
+16. 「Gantt」シートを作成してください。
+    Period をもとに、W1-D1 から W4-D5 までの簡易ガントチャートを作ってください。
+    行はチケット、列は W1-D1, W1-D2 ... W4-D5 にしてください。
+    該当期間のセルに色を付けてください。
+    色は Area の色分けと合わせてください。
+
+17. ガントチャートでは Priority A のタスクを上に、Priority B のタスクを下にしてください。
+    Feature 単位でもまとまって見えるようにしてください。
+
+18. 「Dependencies」シートを作成してください。
+    DependsOn をもとに、各チケットの依存関係を一覧化してください。
+    列は以下にしてください。
+    - ID
+    - Title
+    - DependsOn
+    - DependencyCount
+    - Notes
+
+19. スマホ対応、レスポンシブ対応、モバイル表示確認に関する項目は作らないでください。
+    画面確認はPC幅のみで扱ってください。
+
+20. 最終的に、開発メンバーがこのExcelだけで以下を確認できる状態にしてください。
+    - 何を最優先で作るか
+    - 機能ごとのタスク一覧
+    - フロントエンド/バックエンド/DB/テスト/ドキュメントの作業領域
+    - 担当者
+    - 依存関係
+    - 進捗状況
+    - 作業予定期間
+
+見た目は、業務のタスク管理表として使いやすい、落ち着いたデザインにしてください。
+装飾しすぎず、フィルター・集計・グラフが読みやすいことを優先してください。
