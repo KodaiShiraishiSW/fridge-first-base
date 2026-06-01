@@ -1,5 +1,34 @@
 # 冷蔵庫食材レスキューアプリ 簡易設計書
 
+## Spring Initializr設定メモ
+
+このプロジェクトのバックエンドは、Spring Initializrで以下の設定で作成する。
+
+| 項目 | 設定 |
+|---|---|
+| Project | Maven |
+| Language | Java |
+| Spring Boot | 3.5.14 |
+| Java | 17 |
+| Group | `com.example` |
+| Artifact | `fridge-rescue` |
+| Name | `fridge-rescue` |
+| Package name | `com.example.fridgerescue` |
+| Packaging | Jar |
+
+Initializrで追加する依存関係:
+
+- Spring Web
+- Spring Security
+- Validation
+- JDBC API
+- PostgreSQL Driver
+- Spring Boot DevTools
+- Lombok 任意
+
+設計書ではDBアクセスに `JdbcClient` または `JdbcTemplate` を使う方針のため、Spring Data JPAは追加しない。
+JWT実装用のJJWTはInitializrでは選べないため、作成後に `pom.xml` へ追加する。
+
 ## 目次
 
 - [1. このフォルダの目的](#1-purpose)
