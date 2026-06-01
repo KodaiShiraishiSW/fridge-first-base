@@ -26,7 +26,7 @@ Initializrで追加する依存関係:
 - Spring Boot DevTools
 - Lombok 任意
 
-設計書ではDBアクセスに `JdbcClient` または `JdbcTemplate` を使う方針のため、Spring Data JPAは追加しない。
+設計書ではDBアクセスに `JdbcClient`を使う方針のため、Spring Data JPAは追加しない。
 JWT実装用のJJWTはInitializrでは選べないため、作成後に `pom.xml` へ追加する。
 
 ## 目次
