@@ -7,11 +7,13 @@ INSERT INTO categories (name) VALUES
 ('飲料'),
 ('調味料'),
 ('冷凍食品'),
-('その他');
+('その他')
+ON CONFLICT (name) DO NOTHING;
 
 INSERT INTO storage_locations (name) VALUES
 ('冷蔵庫'),
 ('冷凍庫'),
 ('野菜室'),
 ('常温'),
-('その他');
+('その他')
+ON CONFLICT (name) DO NOTHING;
