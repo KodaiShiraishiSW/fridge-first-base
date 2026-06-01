@@ -1,0 +1,45 @@
+ID,Priority,Feature,Area,Phase,Title,Owner,Estimate,Period,DependsOn,Labels,Acceptance
+PM-001,A,00_準備/管理,docs,第0段階,MVPスコープと設計差分の確認,作業者A,0.5日,W1-D1,,priority:A;area:docs;type:chore,優先度A/B/C・MVP対象外・API 21本がチームで合意済み
+PM-002,A,00_準備/管理,docs,第0段階,開発環境と起動手順の確認,作業者A/C,0.5日,W1-D1,PM-001,priority:A;area:docs;type:chore,フロント/バック/DBの起動方法が確認済み
+QA-001,A,00_準備/管理,test,第0段階,テストデータと受入観点の準備,作業者D,1日,W1-D1 - W1-D2,PM-001,priority:A;area:test;type:test,ユーザー2名・食材・マスタ・買い物リストの確認データが用意済み
+DB-001,A,01_基盤/DB,db,第1段階,MVPテーブルDDLとインデックス作成,作業者A,1日,W1-D1 - W1-D2,PM-001,priority:A;area:db;type:feature,users・master・ingredients・logs・shopping・recipes系が作成できる
+DB-002,A,01_基盤/DB,db,第1段階,初期データ投入SQL作成,作業者A,0.5日,W1-D2,DB-001,priority:A;area:db;type:feature,categories・storage_locations・サンプルrecipesが投入できる
+BE-001,A,01_基盤/DB,backend,第1段階,Spring Boot基盤・DB接続・CORS設定,作業者A,1日,W1-D1 - W1-D2,PM-002,priority:A;area:backend;type:chore,アプリが起動しDBへ接続できる
+BE-002,A,01_基盤/DB,backend,第1段階,共通DTO・ErrorCode・GlobalExceptionHandler作成,作業者A,1日,W1-D2 - W1-D3,BE-001,priority:A;area:backend;type:feature,設計どおりの共通エラーレスポンスを返せる
+FE-001,A,01_基盤/DB,frontend,第1段階,React基盤・ルーティング・グローバルCSS作成,作業者C,1日,W1-D1 - W1-D2,PM-002,priority:A;area:frontend;type:chore,設計書のルート定義が作成済み
+FE-002,A,01_基盤/DB,frontend,第1段階,型定義・apiClient・401/エラー変換作成,作業者C,1日,W1-D2 - W1-D3,FE-001,priority:A;area:frontend;type:feature,Authorization付与・JSON変換・ApiErrorResponse変換ができる
+FE-005,A,01_基盤/DB,frontend,第1段階,共通UI部品とAppLayout作成,作業者D,1.5日,W1-D2 - W1-D4,FE-001,priority:A;area:frontend;type:feature,Button・Input・Select・Modal・Toast・ErrorMessage・Sidebarが使える
+BE-003,A,02_認証/ユーザー,backend,第2段階,JWT認証基盤作成,作業者A,1.5日,W1-D3 - W1-D4,"BE-001, BE-002",priority:A;area:backend;type:feature,JWT発行・検証・ログインユーザー取得ができる
+BE-004,A,02_認証/ユーザー,backend,第2段階,Auth API実装,作業者A,1.5日,W1-D4 - W1-D5,"BE-002, BE-003, DB-001",priority:A;area:backend;type:feature,register・login・logout・meが設計どおり動く
+FE-003,A,02_認証/ユーザー,frontend,第2段階,AuthContext・PrivateRoute作成,作業者C,1日,W1-D3 - W1-D4,FE-002,priority:A;area:frontend;type:feature,ログイン状態を保持し未認証時にログイン画面へ戻る
+FE-004,A,02_認証/ユーザー,frontend,第2段階,ログイン/ユーザー登録画面作成,作業者C,1.5日,W1-D4 - W1-D5,"FE-002, FE-003, BE-004",priority:A;area:frontend;type:feature,登録・ログイン・ログアウト・me確認が画面から動く
+QA-002,A,02_認証/ユーザー,test,第2段階,認証導線の結合確認,作業者D,0.5日,W1-D5,"BE-004, FE-004",priority:A;area:test;type:test,登録・ログイン・ログアウト・401遷移が確認済み
+BE-005,A,03_マスタ,backend,第2段階,Master API実装,作業者B,0.5日,W1-D4,"DB-002, BE-002, BE-003",priority:A;area:backend;type:feature,categories・storage-locationsを認証付きで取得できる
+FE-006,A,03_マスタ,frontend,第3段階,マスタ取得とSelect連携作成,作業者C,0.5日,W2-D1,"FE-002, BE-005",priority:A;area:frontend;type:feature,カテゴリ/保存場所をフォームと検索で使える
+BE-006,A,04_食材CRUD,backend,第3段階,Ingredient Repositoryと検索SQL作成,作業者B,1.5日,W2-D1 - W2-D2,"DB-001, BE-005",priority:A;area:backend;type:feature,user_id絞り込み・検索・JOIN・論理削除除外ができる
+BE-007,A,04_食材CRUD,backend,第3段階,Ingredient CRUD API実装,作業者B,2日,W2-D2 - W2-D3,"BE-002, BE-003, BE-006",priority:A;area:backend;type:feature,一覧・詳細・登録・更新・論理削除が動く
+BE-008,A,04_食材CRUD,backend,第3段階,期限状態とdaysUntilExpiration計算,作業者B,0.5日,W2-D3,BE-007,priority:A;area:backend;type:feature,expired・warning・normalをAPIレスポンスへ返せる
+FE-007,A,04_食材CRUD,frontend,第3段階,食材一覧画面作成,作業者D,2日,W2-D1 - W2-D3,"FE-005, FE-006, BE-007",priority:A;area:frontend;type:feature,食材カード・検索・絞り込み・並び替え・各操作ボタンが表示される
+FE-008,A,04_食材CRUD,frontend,第3段階,食材追加/編集画面作成,作業者C,2日,W2-D2 - W2-D4,"FE-006, BE-007",priority:A;area:frontend;type:feature,登録・編集・初期表示・保存後一覧遷移が動く
+BE-009,A,05_消費・廃棄,backend,第4段階,消費/廃棄APIと在庫減算トランザクション実装,作業者A/B,2日,W2-D3 - W2-D5,"BE-002, BE-003, BE-007",priority:A;area:backend;type:feature,ログ登録・在庫減算・在庫超過409・同時更新防止が動く
+FE-009,A,05_消費・廃棄,frontend,第4段階,消費/廃棄モーダル作成,作業者D,1.5日,W2-D3 - W2-D5,"FE-007, BE-009",priority:A;area:frontend;type:feature,消費/廃棄後に一覧が再取得され在庫が更新される
+QA-003,A,05_消費・廃棄,test,第4段階,食材導線の結合確認,作業者D,1日,W2-D5,"BE-009, FE-008, FE-009",priority:A;area:test;type:test,食材登録・編集・削除・消費・廃棄・履歴保持が確認済み
+BE-010,A,06_買い物リスト,backend,第5段階,ShoppingList API実装,作業者B,1.5日,W3-D1 - W3-D2,"BE-002, BE-003, DB-001",priority:A;area:backend;type:feature,一覧・追加・購入済み更新・削除・一括削除が動く
+FE-010,A,06_買い物リスト,frontend,第5段階,買い物リスト画面作成,作業者D,1.5日,W3-D1 - W3-D2,"FE-005, BE-010",priority:A;area:frontend;type:feature,追加・購入済み切替・削除・一括削除・未購入/購入済み数が動く
+BE-011,A,07_レシピ,backend,第5段階,Recipe read API実装,作業者A,1日,W3-D1 - W3-D2,"BE-002, BE-003, DB-002",priority:A;area:backend;type:feature,レシピ一覧・詳細・材料・手順が取得できる
+FE-011,A,07_レシピ,frontend,第5段階,レシピ一覧/詳細画面作成,作業者C,1.5日,W3-D1 - W3-D3,"FE-005, BE-011",priority:A;area:frontend;type:feature,一覧・画面内検索・詳細・材料・手順が表示される
+BE-012,A,08_ダッシュボード,backend,第5段階,Dashboard API実装,作業者B,1.5日,W3-D2 - W3-D3,"BE-002, BE-003, BE-009",priority:A;area:backend;type:feature,今週消費件数・今月消費/廃棄・率・期限件数・最近の廃棄が返る
+FE-012,A,08_ダッシュボード,frontend,第5段階,ダッシュボード画面作成,作業者D,1.5日,W3-D3 - W3-D4,"FE-005, BE-012",priority:A;area:frontend;type:feature,集計カード・期限アラート・最近の廃棄履歴が表示される
+FE-013,A,09_共通エラー/入力チェック,frontend,第5段階,共通エラー/Toast表示の横断適用,作業者C/D,1日,W3-D4 - W3-D5,"FE-002, BE-002",priority:A;area:frontend;type:feature,入力エラー・401・403・404・409・500の表示方針が画面に反映される
+BE-013,A,09_共通エラー/入力チェック,backend,第6段階,入力チェック/エラー/ログ出力の横断調整,作業者A/B,1日,W4-D1,"BE-004, BE-005, BE-007, BE-009, BE-010, BE-011, BE-012",priority:A;area:backend;type:feature,入力チェック・HTTPステータス・ログ出力が設計と一致する
+QA-004,A,10_テスト/受入,test,第5段階,MVP主要シナリオの一次確認,作業者D,1日,W3-D5,"QA-003, FE-010, FE-011, FE-012, FE-013",priority:A;area:test;type:test,登録から主要画面操作まで一通り確認済み
+QA-005,A,10_テスト/受入,test,第6段階,MVP API 21本の正常系/主要異常系確認,作業者B/D,2日,W4-D1 - W4-D2,"BE-004, BE-005, BE-007, BE-008, BE-009, BE-010, BE-011, BE-012, BE-013",priority:A;area:test;type:test,API設計書のMVP API一覧が確認済み
+QA-006,A,10_テスト/受入,test,第6段階,セキュリティ/認可確認,作業者A/D,1日,W4-D2 - W4-D3,QA-005,priority:A;area:test;type:test,JWTなし・不正JWT・他ユーザー操作・パスワードハッシュ・スタックトレース非表示を確認済み
+QA-007,A,10_テスト/受入,test,第6段階,フロントエンドビルドと画面スモーク確認,作業者C/D,1日,W4-D3,"FE-004, FE-008, FE-009, FE-010, FE-011, FE-012, FE-013",priority:A;area:test;type:test,npm run buildが成功しPC幅で主要画面が破綻しない
+QA-008,A,10_テスト/受入,test,第6段階,シナリオテスト最終確認,全員,1日,W4-D4,"QA-005, QA-006, QA-007",priority:A;area:test;type:test,食材消費・廃棄・買い物リストの3シナリオが完了
+REL-001,A,10_テスト/受入,test,第6段階,不具合修正バッファ,全員,2日,W4-D3 - W4-D5,"QA-005, QA-006, QA-007",priority:A;area:test;type:bug,受入を妨げる不具合が解消済み
+REL-002,A,10_テスト/受入,docs,第6段階,MVP完了判定と残課題整理,作業者A,0.5日,W4-D5,"QA-008, REL-001",priority:A;area:docs;type:chore,テスト設計書の完了条件を満たし残課題が優先度付きで整理済み
+BE-014,B,04_食材CRUD,backend,第7段階,食材アラートAPI実装,作業者B,1日,バッファ,BE-007,priority:B;area:backend;type:feature,expired・warning・outOfStock・runningLow件数を返せる
+FE-014,B,04_食材CRUD,frontend,第7段階,食材カード見た目調整,作業者D,0.5日,バッファ,FE-007,priority:B;area:frontend;type:feature,キッチンノート風UIとして視認性が上がっている
+FE-015,B,08_ダッシュボード,frontend,第7段階,ダッシュボード見た目調整,作業者D,0.5日,バッファ,FE-012,priority:B;area:frontend;type:feature,集計カードと廃棄履歴が読みやすい
+FE-017,B,12_レシピ連携,frontend,第7段階,レシピから買い物リスト追加,作業者C/D,1.5日,バッファ,"FE-010, FE-011",priority:B;area:frontend;type:feature,レシピ材料を買い物リストへ追加できる
