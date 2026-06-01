@@ -2,88 +2,42 @@
 
 ## 目次
 
-* [1. API設計概要](#1-api設計概要)
-
-  * [1.1 前提](#11-前提)
-  * [1.2 API設計方針](#12-api設計方針)
-  * [1.3 共通URL設計](#13-共通url設計)
-* [2. API一覧](#2-api一覧)
-
-  * [2.1 食材API](#21-食材api)
-  * [2.2 カテゴリAPI](#22-カテゴリapi)
-  * [2.3 保存場所API](#23-保存場所api)
-  * [2.4 消費API](#24-消費api)
-  * [2.5 廃棄API](#25-廃棄api)
-  * [2.6 レシピAPI](#26-レシピapi)
-  * [2.7 食材テンプレートAPI](#27-食材テンプレートapi)
-  * [2.8 買い物リストAPI](#28-買い物リストapi)
-  * [2.9 ダッシュボードAPI](#29-ダッシュボードapi)
-* [3. 優先度Aで最初に作成するAPI](#3-優先度aで最初に作成するapi)
-* [4. API詳細設計：食材API](#4-api詳細設計食材api)
-
-  * [4.1 食材一覧取得](#41-食材一覧取得)
-  * [4.2 食材詳細取得](#42-食材詳細取得)
-  * [4.3 食材登録](#43-食材登録)
-  * [4.4 食材更新](#44-食材更新)
-  * [4.5 食材削除](#45-食材削除)
-  * [4.6 期限間近食材取得](#46-期限間近食材取得)
-  * [4.7 在庫切れ食材取得](#47-在庫切れ食材取得)
-* [5. API詳細設計：カテゴリAPI](#5-api詳細設計カテゴリapi)
-
-  * [5.1 カテゴリ一覧取得](#51-カテゴリ一覧取得)
-  * [5.2 カテゴリ登録](#52-カテゴリ登録)
-  * [5.3 カテゴリ更新](#53-カテゴリ更新)
-  * [5.4 カテゴリ削除](#54-カテゴリ削除)
-* [6. API詳細設計：保存場所API](#6-api詳細設計保存場所api)
-
-  * [6.1 保存場所一覧取得](#61-保存場所一覧取得)
-  * [6.2 保存場所登録](#62-保存場所登録)
-  * [6.3 保存場所更新](#63-保存場所更新)
-  * [6.4 保存場所削除](#64-保存場所削除)
-* [7. API詳細設計：消費API](#7-api詳細設計消費api)
-
-  * [7.1 消費登録](#71-消費登録)
-  * [7.2 消費履歴一覧取得](#72-消費履歴一覧取得)
-  * [7.3 食材別消費履歴取得](#73-食材別消費履歴取得)
-* [8. API詳細設計：廃棄API](#8-api詳細設計廃棄api)
-
-  * [8.1 廃棄登録](#81-廃棄登録)
-  * [8.2 廃棄履歴一覧取得](#82-廃棄履歴一覧取得)
-  * [8.3 食材別廃棄履歴取得](#83-食材別廃棄履歴取得)
-* [9. API詳細設計：レシピAPI](#9-api詳細設計レシピapi)
-
-  * [9.1 レシピ一覧取得](#91-レシピ一覧取得)
-  * [9.2 レシピ詳細取得](#92-レシピ詳細取得)
-  * [9.3 レシピ登録](#93-レシピ登録)
-  * [9.4 レシピ更新](#94-レシピ更新)
-  * [9.5 レシピ削除](#95-レシピ削除)
-  * [9.6 登録食材からレシピ提案](#96-登録食材からレシピ提案)
-  * [9.7 期限間近食材優先レシピ提案](#97-期限間近食材優先レシピ提案)
-* [10. API詳細設計：食材テンプレートAPI](#10-api詳細設計食材テンプレートapi)
-
-  * [10.1 テンプレート一覧取得](#101-テンプレート一覧取得)
-  * [10.2 テンプレート登録](#102-テンプレート登録)
-  * [10.3 テンプレート更新](#103-テンプレート更新)
-  * [10.4 テンプレート削除](#104-テンプレート削除)
-  * [10.5 テンプレートから食材追加](#105-テンプレートから食材追加)
-* [11. API詳細設計：買い物リストAPI](#11-api詳細設計買い物リストapi)
-
-  * [11.1 買い物リスト一覧取得](#111-買い物リスト一覧取得)
-  * [11.2 買い物リスト追加](#112-買い物リスト追加)
-  * [11.3 買い物リスト更新](#113-買い物リスト更新)
-  * [11.4 買い物リスト削除](#114-買い物リスト削除)
-  * [11.5 購入済み登録](#115-購入済み登録)
-* [12. API詳細設計：ダッシュボードAPI](#12-api詳細設計ダッシュボードapi)
-
-  * [12.1 集計情報取得](#121-集計情報取得)
-  * [12.2 よく廃棄される食材ランキング取得](#122-よく廃棄される食材ランキング取得)
-  * [12.3 期限切れしやすいカテゴリ取得](#123-期限切れしやすいカテゴリ取得)
-  * [12.4 月別消費・廃棄グラフ用データ取得](#124-月別消費廃棄グラフ用データ取得)
-* [13. 共通レスポンス方針](#13-共通レスポンス方針)
-* [14. エラーレスポンス方針](#14-エラーレスポンス方針)
-* [15. Controller構成案](#15-controller構成案)
-* [16. 実装順序](#16-実装順序)
-* [17. 設計上の補足](#17-設計上の補足)
+- [1. API設計概要](#1-api設計概要)
+  - [1.1 前提](#11-前提)
+  - [1.2 API設計方針](#12-api設計方針)
+  - [1.3 認証方針](#13-認証方針)
+  - [1.4 共通URL設計](#14-共通url設計)
+  - [1.5 共通レスポンス方針](#15-共通レスポンス方針)
+- [2. API一覧](#2-api一覧)
+  - [2.1 認証API](#21-認証api)
+  - [2.2 ユーザーAPI](#22-ユーザーapi)
+  - [2.3 画像アップロードAPI](#23-画像アップロードapi)
+  - [2.4 食材API](#24-食材api)
+  - [2.5 カテゴリAPI](#25-カテゴリapi)
+  - [2.6 保存場所API](#26-保存場所api)
+  - [2.7 消費API](#27-消費api)
+  - [2.8 廃棄API](#28-廃棄api)
+  - [2.9 食材テンプレートAPI](#29-食材テンプレートapi)
+  - [2.10 レシピAPI](#210-レシピapi)
+  - [2.11 買い物リストAPI](#211-買い物リストapi)
+  - [2.12 ダッシュボードAPI](#212-ダッシュボードapi)
+- [3. 優先度Aで最初に作成するAPI](#3-優先度aで最初に作成するapi)
+- [4. API詳細設計：認証API](#4-api詳細設計認証api)
+- [5. API詳細設計：ユーザーAPI](#5-api詳細設計ユーザーapi)
+- [6. API詳細設計：画像アップロードAPI](#6-api詳細設計画像アップロードapi)
+- [7. API詳細設計：食材API](#7-api詳細設計食材api)
+- [8. API詳細設計：カテゴリAPI](#8-api詳細設計カテゴリapi)
+- [9. API詳細設計：保存場所API](#9-api詳細設計保存場所api)
+- [10. API詳細設計：消費API](#10-api詳細設計消費api)
+- [11. API詳細設計：廃棄API](#11-api詳細設計廃棄api)
+- [12. API詳細設計：食材テンプレートAPI](#12-api詳細設計食材テンプレートapi)
+- [13. API詳細設計：レシピAPI](#13-api詳細設計レシピapi)
+- [14. API詳細設計：買い物リストAPI](#14-api詳細設計買い物リストapi)
+- [15. API詳細設計：ダッシュボードAPI](#15-api詳細設計ダッシュボードapi)
+- [16. エラーレスポンス方針](#16-エラーレスポンス方針)
+- [17. Controller構成案](#17-controller構成案)
+- [18. 実装順序](#18-実装順序)
+- [19. 設計上の補足](#19-設計上の補足)
 
 ---
 
@@ -93,19 +47,50 @@
 
 本書は、冷蔵庫食材レスキューアプリのAPI設計を定義するものである。
 
-本アプリは、冷蔵庫内の食材を登録し、賞味期限・在庫数・カテゴリ・保存場所を管理する。
-また、食材の消費や廃棄をログとして記録し、食品ロス削減状況を可視化する。
+本アプリは、冷蔵庫内の食材を登録し、賞味期限・在庫数・カテゴリ・保存場所を管理する。  
+また、食材の消費・廃棄をログとして記録し、食品ロス削減状況をダッシュボードで可視化する。
 
-| 項目      | 内容             |
-| ------- | -------------- |
-| アプリ名    | 冷蔵庫食材レスキューアプリ  |
-| フロントエンド | React          |
-| バックエンド  | Spring Boot    |
-| DB      | PostgreSQL     |
-| DBアクセス  | JdbcTemplate   |
-| API形式   | REST API       |
-| データ形式   | JSON           |
-| ユーザー管理  | ローカル環境前提のため対象外 |
+現在の画面設計に存在する機能は、原則としてすべてAPIで実現する。
+
+対象機能は以下の通りである。
+
+- ユーザー登録
+- ログイン
+- ログアウト
+- ログイン中ユーザー情報取得
+- ユーザー設定取得・更新
+- 画像アップロード
+- 食材追加
+- 食材一覧
+- 食材編集
+- 食材削除
+- テンプレートから食材追加
+- 最近登録した食材表示
+- 買い物リスト管理
+- 在庫切れ・残り少ない食材の表示
+- レシピ一覧
+- レシピ詳細
+- レシピ登録
+- レシピ下書き保存
+- レシピ手順管理
+- レシピ画像登録
+- レシピから買い物リスト追加
+- ダッシュボード集計
+- 廃棄履歴表示
+- 設定画面
+
+| 項目 | 内容 |
+|---|---|
+| アプリ名 | 冷蔵庫食材レスキューアプリ |
+| フロントエンド | React |
+| バックエンド | Spring Boot |
+| DB | PostgreSQL |
+| DBアクセス | JdbcTemplate |
+| API形式 | REST API |
+| データ形式 | JSON |
+| 認証方式 | JWT認証 |
+| 画像アップロード方式 | multipart/form-data |
+| ユーザー管理 | 実装対象 |
 
 ---
 
@@ -113,151 +98,296 @@
 
 本アプリでは、REST APIの考え方に沿ってURLとHTTPメソッドを設計する。
 
-| 操作   | HTTPメソッド | 例                                         |
-| ---- | -------- | ----------------------------------------- |
-| 一覧取得 | GET      | `/api/ingredients`                        |
-| 詳細取得 | GET      | `/api/ingredients/{id}`                   |
-| 登録   | POST     | `/api/ingredients`                        |
-| 更新   | PUT      | `/api/ingredients/{id}`                   |
-| 一部更新 | PATCH    | `/api/shopping-list-items/{id}/purchased` |
-| 削除   | DELETE   | `/api/ingredients/{id}`                   |
+| 操作 | HTTPメソッド | 例 |
+|---|---|---|
+| 一覧取得 | GET | `/api/ingredients` |
+| 詳細取得 | GET | `/api/ingredients/{id}` |
+| 登録 | POST | `/api/ingredients` |
+| 更新 | PUT | `/api/ingredients/{id}` |
+| 一部更新 | PATCH | `/api/shopping-list-items/{id}/purchased` |
+| 削除 | DELETE | `/api/ingredients/{id}` |
+| ログイン | POST | `/api/auth/login` |
+| ログアウト | POST | `/api/auth/logout` |
+| 画像アップロード | POST | `/api/files/images` |
 
 基本的に、URLは小文字・複数形で定義する。
 
 ---
 
-## 1.3 共通URL設計
+## 1.3 認証方針
 
-| 対象       | URL                         |
-| -------- | --------------------------- |
-| 食材       | `/api/ingredients`          |
-| カテゴリ     | `/api/categories`           |
-| 保存場所     | `/api/storage-locations`    |
-| 消費ログ     | `/api/consumption-logs`     |
-| 廃棄ログ     | `/api/disposal-logs`        |
-| レシピ      | `/api/recipes`              |
+本アプリでは、ログイン後にJWTを発行し、以降のAPIアクセスではリクエストヘッダーにJWTを付与する。
+
+### 認証ヘッダー
+
+```http
+Authorization: Bearer {accessToken}
+```
+
+### 認証が必要なAPI
+
+ログイン・ユーザー登録以外のAPIは、原則として認証必須とする。
+
+| API分類 | 認証 |
+|---|---|
+| ユーザー登録 | 不要 |
+| ログイン | 不要 |
+| ログアウト | 必要 |
+| 食材API | 必要 |
+| レシピAPI | 必要 |
+| 買い物リストAPI | 必要 |
+| ダッシュボードAPI | 必要 |
+| 画像アップロードAPI | 必要 |
+| 設定API | 必要 |
+
+---
+
+## 1.4 共通URL設計
+
+| 対象 | URL |
+|---|---|
+| 認証 | `/api/auth` |
+| ユーザー | `/api/users` |
+| ファイル | `/api/files` |
+| 食材 | `/api/ingredients` |
+| カテゴリ | `/api/categories` |
+| 保存場所 | `/api/storage-locations` |
+| 消費ログ | `/api/consumption-logs` |
+| 廃棄ログ | `/api/disposal-logs` |
 | 食材テンプレート | `/api/ingredient-templates` |
-| 買い物リスト   | `/api/shopping-list-items`  |
-| ダッシュボード  | `/api/dashboard`            |
+| レシピ | `/api/recipes` |
+| 買い物リスト | `/api/shopping-list-items` |
+| ダッシュボード | `/api/dashboard` |
+
+---
+
+## 1.5 共通レスポンス方針
+
+### 1.5.1 一覧取得レスポンス
+
+一覧取得APIは、原則として配列で返す。
+
+```json
+[
+  {
+    "id": 1,
+    "name": "牛乳"
+  }
+]
+```
+
+### 1.5.2 詳細取得レスポンス
+
+詳細取得APIは、1件のオブジェクトで返す。
+
+```json
+{
+  "id": 1,
+  "name": "牛乳"
+}
+```
+
+### 1.5.3 登録・更新レスポンス
+
+登録・更新APIは、登録・更新後のデータを返す。
+
+```json
+{
+  "id": 1,
+  "name": "牛乳"
+}
+```
+
+### 1.5.4 削除レスポンス
+
+削除APIは、メッセージを返す。
+
+```json
+{
+  "message": "削除しました。"
+}
+```
+
+### 1.5.5 認証レスポンス
+
+ログイン成功時は、アクセストークンとログインユーザー情報を返す。
+
+```json
+{
+  "accessToken": "xxxxx.yyyyy.zzzzz",
+  "tokenType": "Bearer",
+  "user": {
+    "id": 1,
+    "name": "田中太郎",
+    "email": "taro@example.com"
+  }
+}
+```
 
 ---
 
 # 2. API一覧
 
-## 2.1 食材API
+---
 
-| No | 機能        | メソッド   | URL                                       | 優先度 |
-| -: | --------- | ------ | ----------------------------------------- | --- |
-|  1 | 食材一覧取得    | GET    | `/api/ingredients`                        | A   |
-|  2 | 食材詳細取得    | GET    | `/api/ingredients/{id}`                   | A   |
-|  3 | 食材登録      | POST   | `/api/ingredients`                        | A   |
-|  4 | 食材更新      | PUT    | `/api/ingredients/{id}`                   | A   |
-|  5 | 食材削除      | DELETE | `/api/ingredients/{id}`                   | A   |
-|  6 | 食材検索・絞り込み | GET    | `/api/ingredients?keyword=卵&categoryId=1` | A/B |
-|  7 | 期限間近食材取得  | GET    | `/api/ingredients/expiring-soon`          | A   |
-|  8 | 在庫切れ食材取得  | GET    | `/api/ingredients/out-of-stock`           | A/C |
+## 2.1 認証API
+
+| No | 機能 | メソッド | URL | 認証 | 優先度 |
+|---:|---|---|---|---|---|
+| 1 | ユーザー登録 | POST | `/api/auth/register` | 不要 | A |
+| 2 | ログイン | POST | `/api/auth/login` | 不要 | A |
+| 3 | ログアウト | POST | `/api/auth/logout` | 必要 | A |
+| 4 | ログイン中ユーザー取得 | GET | `/api/auth/me` | 必要 | A |
 
 ---
 
-## 2.2 カテゴリAPI
+## 2.2 ユーザーAPI
 
-| No | 機能       | メソッド   | URL                    | 優先度 |
-| -: | -------- | ------ | ---------------------- | --- |
-|  1 | カテゴリ一覧取得 | GET    | `/api/categories`      | A   |
-|  2 | カテゴリ登録   | POST   | `/api/categories`      | A   |
-|  3 | カテゴリ更新   | PUT    | `/api/categories/{id}` | B   |
-|  4 | カテゴリ削除   | DELETE | `/api/categories/{id}` | B   |
-
----
-
-## 2.3 保存場所API
-
-| No | 機能       | メソッド   | URL                           | 優先度 |
-| -: | -------- | ------ | ----------------------------- | --- |
-|  1 | 保存場所一覧取得 | GET    | `/api/storage-locations`      | A/B |
-|  2 | 保存場所登録   | POST   | `/api/storage-locations`      | B   |
-|  3 | 保存場所更新   | PUT    | `/api/storage-locations/{id}` | B   |
-|  4 | 保存場所削除   | DELETE | `/api/storage-locations/{id}` | B   |
+| No | 機能 | メソッド | URL | 認証 | 優先度 |
+|---:|---|---|---|---|---|
+| 1 | ユーザー情報取得 | GET | `/api/users/me` | 必要 | A |
+| 2 | ユーザー情報更新 | PUT | `/api/users/me` | 必要 | B |
+| 3 | パスワード変更 | PUT | `/api/users/me/password` | 必要 | B |
+| 4 | ユーザー設定取得 | GET | `/api/users/me/settings` | 必要 | A |
+| 5 | ユーザー設定更新 | PUT | `/api/users/me/settings` | 必要 | B |
 
 ---
 
-## 2.4 消費API
+## 2.3 画像アップロードAPI
 
-| No | 機能        | メソッド | URL                                      | 優先度 |
-| -: | --------- | ---- | ---------------------------------------- | --- |
-|  1 | 消費登録      | POST | `/api/ingredients/{id}/consume`          | A   |
-|  2 | 消費履歴一覧取得  | GET  | `/api/consumption-logs`                  | B   |
-|  3 | 食材別消費履歴取得 | GET  | `/api/ingredients/{id}/consumption-logs` | B   |
-
----
-
-## 2.5 廃棄API
-
-| No | 機能        | メソッド | URL                                   | 優先度 |
-| -: | --------- | ---- | ------------------------------------- | --- |
-|  1 | 廃棄登録      | POST | `/api/ingredients/{id}/dispose`       | A   |
-|  2 | 廃棄履歴一覧取得  | GET  | `/api/disposal-logs`                  | A   |
-|  3 | 食材別廃棄履歴取得 | GET  | `/api/ingredients/{id}/disposal-logs` | B   |
+| No | 機能 | メソッド | URL | 認証 | 優先度 |
+|---:|---|---|---|---|---|
+| 1 | 画像アップロード | POST | `/api/files/images` | 必要 | A |
+| 2 | 画像取得 | GET | `/api/files/images/{fileName}` | 必要 | B |
+| 3 | 画像削除 | DELETE | `/api/files/images/{fileName}` | 必要 | C |
 
 ---
 
-## 2.6 レシピAPI
+## 2.4 食材API
 
-| No | 機能            | メソッド   | URL                                      | 優先度 |
-| -: | ------------- | ------ | ---------------------------------------- | --- |
-|  1 | レシピ一覧取得       | GET    | `/api/recipes`                           | A   |
-|  2 | レシピ詳細取得       | GET    | `/api/recipes/{id}`                      | A   |
-|  3 | レシピ登録         | POST   | `/api/recipes`                           | A   |
-|  4 | レシピ更新         | PUT    | `/api/recipes/{id}`                      | B   |
-|  5 | レシピ削除         | DELETE | `/api/recipes/{id}`                      | B   |
-|  6 | 登録食材からレシピ提案   | GET    | `/api/recipes/suggestions`               | B   |
-|  7 | 期限間近食材優先レシピ提案 | GET    | `/api/recipes/suggestions/expiring-soon` | B   |
-
----
-
-## 2.7 食材テンプレートAPI
-
-| No | 機能           | メソッド   | URL                                                | 優先度 |
-| -: | ------------ | ------ | -------------------------------------------------- | --- |
-|  1 | テンプレート一覧取得   | GET    | `/api/ingredient-templates`                        | A   |
-|  2 | テンプレート登録     | POST   | `/api/ingredient-templates`                        | A   |
-|  3 | テンプレート更新     | PUT    | `/api/ingredient-templates/{id}`                   | B   |
-|  4 | テンプレート削除     | DELETE | `/api/ingredient-templates/{id}`                   | B   |
-|  5 | テンプレートから食材追加 | POST   | `/api/ingredient-templates/{id}/create-ingredient` | A   |
+| No | 機能 | メソッド | URL | 認証 | 優先度 |
+|---:|---|---|---|---|---|
+| 1 | 食材一覧取得 | GET | `/api/ingredients` | 必要 | A |
+| 2 | 食材詳細取得 | GET | `/api/ingredients/{id}` | 必要 | A |
+| 3 | 食材登録 | POST | `/api/ingredients` | 必要 | A |
+| 4 | 食材更新 | PUT | `/api/ingredients/{id}` | 必要 | A |
+| 5 | 食材削除 | DELETE | `/api/ingredients/{id}` | 必要 | A |
+| 6 | 最近登録した食材取得 | GET | `/api/ingredients/recent` | 必要 | A |
+| 7 | 期限間近食材取得 | GET | `/api/ingredients/expiring-soon` | 必要 | A |
+| 8 | 在庫切れ食材取得 | GET | `/api/ingredients/out-of-stock` | 必要 | A |
+| 9 | 残り少ない食材取得 | GET | `/api/ingredients/running-low` | 必要 | B |
 
 ---
 
-## 2.8 買い物リストAPI
+## 2.5 カテゴリAPI
 
-| No | 機能         | メソッド   | URL                                       | 優先度 |
-| -: | ---------- | ------ | ----------------------------------------- | --- |
-|  1 | 買い物リスト一覧取得 | GET    | `/api/shopping-list-items`                | B   |
-|  2 | 買い物リスト追加   | POST   | `/api/shopping-list-items`                | B   |
-|  3 | 買い物リスト更新   | PUT    | `/api/shopping-list-items/{id}`           | C   |
-|  4 | 買い物リスト削除   | DELETE | `/api/shopping-list-items/{id}`           | C   |
-|  5 | 購入済み登録     | PATCH  | `/api/shopping-list-items/{id}/purchased` | C   |
+| No | 機能 | メソッド | URL | 認証 | 優先度 |
+|---:|---|---|---|---|---|
+| 1 | カテゴリ一覧取得 | GET | `/api/categories` | 必要 | A |
+| 2 | カテゴリ登録 | POST | `/api/categories` | 必要 | B |
+| 3 | カテゴリ更新 | PUT | `/api/categories/{id}` | 必要 | B |
+| 4 | カテゴリ削除 | DELETE | `/api/categories/{id}` | 必要 | B |
 
 ---
 
-## 2.9 ダッシュボードAPI
+## 2.6 保存場所API
 
-| No | 機能               | メソッド | URL                                       | 優先度 |
-| -: | ---------------- | ---- | ----------------------------------------- | --- |
-|  1 | 集計情報取得           | GET  | `/api/dashboard/summary`                  | A   |
-|  2 | よく廃棄される食材ランキング   | GET  | `/api/dashboard/disposal-ranking`         | C   |
-|  3 | 期限切れしやすいカテゴリ取得   | GET  | `/api/dashboard/expired-category-ranking` | C   |
-|  4 | 月別消費・廃棄グラフ用データ取得 | GET  | `/api/dashboard/monthly-stats`            | B   |
+| No | 機能 | メソッド | URL | 認証 | 優先度 |
+|---:|---|---|---|---|---|
+| 1 | 保存場所一覧取得 | GET | `/api/storage-locations` | 必要 | A |
+| 2 | 保存場所登録 | POST | `/api/storage-locations` | 必要 | B |
+| 3 | 保存場所更新 | PUT | `/api/storage-locations/{id}` | 必要 | B |
+| 4 | 保存場所削除 | DELETE | `/api/storage-locations/{id}` | 必要 | B |
+
+---
+
+## 2.7 消費API
+
+| No | 機能 | メソッド | URL | 認証 | 優先度 |
+|---:|---|---|---|---|---|
+| 1 | 消費登録 | POST | `/api/ingredients/{id}/consume` | 必要 | A |
+| 2 | 消費履歴一覧取得 | GET | `/api/consumption-logs` | 必要 | B |
+| 3 | 食材別消費履歴取得 | GET | `/api/ingredients/{id}/consumption-logs` | 必要 | B |
+
+---
+
+## 2.8 廃棄API
+
+| No | 機能 | メソッド | URL | 認証 | 優先度 |
+|---:|---|---|---|---|---|
+| 1 | 廃棄登録 | POST | `/api/ingredients/{id}/dispose` | 必要 | A |
+| 2 | 廃棄履歴一覧取得 | GET | `/api/disposal-logs` | 必要 | A |
+| 3 | 食材別廃棄履歴取得 | GET | `/api/ingredients/{id}/disposal-logs` | 必要 | B |
+
+---
+
+## 2.9 食材テンプレートAPI
+
+| No | 機能 | メソッド | URL | 認証 | 優先度 |
+|---:|---|---|---|---|---|
+| 1 | テンプレート一覧取得 | GET | `/api/ingredient-templates` | 必要 | A |
+| 2 | テンプレート詳細取得 | GET | `/api/ingredient-templates/{id}` | 必要 | B |
+| 3 | テンプレート登録 | POST | `/api/ingredient-templates` | 必要 | A |
+| 4 | テンプレート更新 | PUT | `/api/ingredient-templates/{id}` | 必要 | B |
+| 5 | テンプレート削除 | DELETE | `/api/ingredient-templates/{id}` | 必要 | B |
+| 6 | テンプレートから食材追加 | POST | `/api/ingredient-templates/{id}/create-ingredient` | 必要 | A |
+
+---
+
+## 2.10 レシピAPI
+
+| No | 機能 | メソッド | URL | 認証 | 優先度 |
+|---:|---|---|---|---|---|
+| 1 | レシピ一覧取得 | GET | `/api/recipes` | 必要 | A |
+| 2 | レシピ詳細取得 | GET | `/api/recipes/{id}` | 必要 | A |
+| 3 | レシピ登録 | POST | `/api/recipes` | 必要 | A |
+| 4 | レシピ更新 | PUT | `/api/recipes/{id}` | 必要 | B |
+| 5 | レシピ削除 | DELETE | `/api/recipes/{id}` | 必要 | B |
+| 6 | 下書きレシピ一覧取得 | GET | `/api/recipes/drafts` | 必要 | B |
+| 7 | レシピから買い物リスト追加 | POST | `/api/recipes/{id}/add-to-shopping-list` | 必要 | A |
+| 8 | 登録食材からレシピ提案 | GET | `/api/recipes/suggestions` | 必要 | C |
+| 9 | 期限間近食材優先レシピ提案 | GET | `/api/recipes/suggestions/expiring-soon` | 必要 | C |
+
+---
+
+## 2.11 買い物リストAPI
+
+| No | 機能 | メソッド | URL | 認証 | 優先度 |
+|---:|---|---|---|---|---|
+| 1 | 買い物リスト一覧取得 | GET | `/api/shopping-list-items` | 必要 | A |
+| 2 | 買い物リスト追加 | POST | `/api/shopping-list-items` | 必要 | A |
+| 3 | 買い物リスト更新 | PUT | `/api/shopping-list-items/{id}` | 必要 | B |
+| 4 | 買い物リスト削除 | DELETE | `/api/shopping-list-items/{id}` | 必要 | A |
+| 5 | 購入済み状態更新 | PATCH | `/api/shopping-list-items/{id}/purchased` | 必要 | A |
+| 6 | 購入済み項目を削除 | DELETE | `/api/shopping-list-items/purchased` | 必要 | B |
+
+---
+
+## 2.12 ダッシュボードAPI
+
+| No | 機能 | メソッド | URL | 認証 | 優先度 |
+|---:|---|---|---|---|---|
+| 1 | 集計情報取得 | GET | `/api/dashboard/summary` | 必要 | A |
+| 2 | 最近の廃棄履歴取得 | GET | `/api/dashboard/recent-disposals` | 必要 | A |
+| 3 | 月別消費・廃棄グラフ用データ取得 | GET | `/api/dashboard/monthly-stats` | 必要 | B |
+| 4 | よく廃棄される食材ランキング取得 | GET | `/api/dashboard/disposal-ranking` | 必要 | C |
 
 ---
 
 # 3. 優先度Aで最初に作成するAPI
 
-3週間の研修開発では、まず優先度AのAPIを中心に実装する。
-
 ```http
-GET    /api/categories
-POST   /api/categories
+POST   /api/auth/register
+POST   /api/auth/login
+POST   /api/auth/logout
+GET    /api/auth/me
 
+GET    /api/users/me
+GET    /api/users/me/settings
+
+POST   /api/files/images
+
+GET    /api/categories
 GET    /api/storage-locations
 
 GET    /api/ingredients
@@ -265,109 +395,59 @@ GET    /api/ingredients/{id}
 POST   /api/ingredients
 PUT    /api/ingredients/{id}
 DELETE /api/ingredients/{id}
+GET    /api/ingredients/recent
 GET    /api/ingredients/expiring-soon
+GET    /api/ingredients/out-of-stock
 
 POST   /api/ingredients/{id}/consume
 POST   /api/ingredients/{id}/dispose
-
 GET    /api/disposal-logs
-
-GET    /api/recipes
-GET    /api/recipes/{id}
-POST   /api/recipes
 
 GET    /api/ingredient-templates
 POST   /api/ingredient-templates
 POST   /api/ingredient-templates/{id}/create-ingredient
 
+GET    /api/recipes
+GET    /api/recipes/{id}
+POST   /api/recipes
+POST   /api/recipes/{id}/add-to-shopping-list
+
+GET    /api/shopping-list-items
+POST   /api/shopping-list-items
+DELETE /api/shopping-list-items/{id}
+PATCH  /api/shopping-list-items/{id}/purchased
+
 GET    /api/dashboard/summary
+GET    /api/dashboard/recent-disposals
 ```
 
 ---
 
-# 4. API詳細設計：食材API
+# 4. API詳細設計：認証API
 
-## 4.1 食材一覧取得
+---
+
+## 4.1 ユーザー登録
 
 ### 基本情報
 
-| 項目     | 内容                                         |
-| ------ | ------------------------------------------ |
-| 機能     | 食材一覧取得                                     |
-| メソッド   | GET                                        |
-| URL    | `/api/ingredients`                         |
-| 優先度    | A                                          |
-| 使用テーブル | ingredients, categories, storage_locations |
-
-### クエリパラメータ
-
-| パラメータ             | 型      | 必須 | 説明               |
-| ----------------- | ------ | -- | ---------------- |
-| keyword           | string | 任意 | 食材名で検索する         |
-| categoryId        | number | 任意 | カテゴリIDで絞り込む      |
-| storageLocationId | number | 任意 | 保存場所IDで絞り込む      |
-| sort              | string | 任意 | 並び替え項目           |
-| order             | string | 任意 | `asc` または `desc` |
+| 項目 | 内容 |
+|---|---|
+| 機能 | ユーザー登録 |
+| メソッド | POST |
+| URL | `/api/auth/register` |
+| 認証 | 不要 |
+| 優先度 | A |
+| 使用テーブル | users, user_settings |
 
 ### リクエスト例
-
-```http
-GET /api/ingredients?keyword=卵&categoryId=5&sort=expirationDate&order=asc
-```
-
-### レスポンス例
 
 ```json
-[
-  {
-    "id": 1,
-    "name": "卵",
-    "categoryId": 5,
-    "categoryName": "卵",
-    "storageLocationId": 1,
-    "storageLocationName": "冷蔵庫",
-    "quantity": 6,
-    "unit": "個",
-    "expirationDate": "2026-06-10",
-    "expirationStatus": "通常",
-    "memo": "朝食用"
-  }
-]
-```
-
-### 処理概要
-
-1. `ingredients` から食材一覧を取得する。
-2. `categories` と `storage_locations` をJOINして名称を取得する。
-3. `keyword` が指定されている場合は食材名で検索する。
-4. `categoryId` が指定されている場合はカテゴリで絞り込む。
-5. `storageLocationId` が指定されている場合は保存場所で絞り込む。
-6. 賞味期限から `expirationStatus` を計算して返却する。
-
----
-
-## 4.2 食材詳細取得
-
-### 基本情報
-
-| 項目     | 内容                                         |
-| ------ | ------------------------------------------ |
-| 機能     | 食材詳細取得                                     |
-| メソッド   | GET                                        |
-| URL    | `/api/ingredients/{id}`                    |
-| 優先度    | A                                          |
-| 使用テーブル | ingredients, categories, storage_locations |
-
-### パスパラメータ
-
-| パラメータ | 型      | 必須 | 説明   |
-| ----- | ------ | -- | ---- |
-| id    | number | 必須 | 食材ID |
-
-### リクエスト例
-
-```http
-GET /api/ingredients/1
+{
+  "name": "田中太郎",
+  "email": "taro@example.com",
+  "password": "password123"
+}
 ```
 
 ### レスポンス例
@@ -375,44 +455,41 @@ GET /api/ingredients/1
 ```json
 {
   "id": 1,
-  "name": "卵",
-  "categoryId": 5,
-  "categoryName": "卵",
-  "storageLocationId": 1,
-  "storageLocationName": "冷蔵庫",
-  "quantity": 6,
-  "unit": "個",
-  "expirationDate": "2026-06-10",
-  "expirationStatus": "通常",
-  "memo": "朝食用"
+  "name": "田中太郎",
+  "email": "taro@example.com",
+  "message": "ユーザー登録が完了しました。"
 }
 ```
 
+### 処理概要
+
+1. メールアドレスの重複を確認する。
+2. パスワードをハッシュ化する。
+3. `users` に登録する。
+4. `user_settings` に初期設定を登録する。
+5. 登録結果を返却する。
+
 ---
 
-## 4.3 食材登録
+## 4.2 ログイン
 
 ### 基本情報
 
-| 項目     | 内容                 |
-| ------ | ------------------ |
-| 機能     | 食材登録               |
-| メソッド   | POST               |
-| URL    | `/api/ingredients` |
-| 優先度    | A                  |
-| 使用テーブル | ingredients        |
+| 項目 | 内容 |
+|---|---|
+| 機能 | ログイン |
+| メソッド | POST |
+| URL | `/api/auth/login` |
+| 認証 | 不要 |
+| 優先度 | A |
+| 使用テーブル | users |
 
 ### リクエスト例
 
 ```json
 {
-  "name": "牛乳",
-  "categoryId": 4,
-  "storageLocationId": 1,
-  "quantity": 1,
-  "unit": "本",
-  "expirationDate": "2026-06-05",
-  "memo": "低脂肪"
+  "email": "taro@example.com",
+  "password": "password123"
 }
 ```
 
@@ -420,95 +497,488 @@ GET /api/ingredients/1
 
 ```json
 {
-  "id": 2,
-  "name": "牛乳",
-  "categoryId": 4,
-  "storageLocationId": 1,
-  "quantity": 1,
-  "unit": "本",
-  "expirationDate": "2026-06-05",
-  "memo": "低脂肪"
+  "accessToken": "xxxxx.yyyyy.zzzzz",
+  "tokenType": "Bearer",
+  "user": {
+    "id": 1,
+    "name": "田中太郎",
+    "email": "taro@example.com"
+  }
 }
 ```
 
-### バリデーション
+### 処理概要
 
-| 項目                | 条件  |
-| ----------------- | --- |
-| name              | 必須  |
-| quantity          | 0以上 |
-| unit              | 必須  |
-| categoryId        | 任意  |
-| storageLocationId | 任意  |
-| expirationDate    | 任意  |
+1. メールアドレスからユーザーを検索する。
+2. パスワードを照合する。
+3. 認証成功時にJWTを発行する。
+4. JWTとユーザー情報を返却する。
 
 ---
 
-## 4.4 食材更新
+## 4.3 ログアウト
 
 ### 基本情報
 
-| 項目     | 内容                      |
-| ------ | ----------------------- |
-| 機能     | 食材更新                    |
-| メソッド   | PUT                     |
-| URL    | `/api/ingredients/{id}` |
-| 優先度    | A                       |
-| 使用テーブル | ingredients             |
-
-### パスパラメータ
-
-| パラメータ | 型      | 必須 | 説明   |
-| ----- | ------ | -- | ---- |
-| id    | number | 必須 | 食材ID |
-
-### リクエスト例
-
-```json
-{
-  "name": "牛乳",
-  "categoryId": 4,
-  "storageLocationId": 1,
-  "quantity": 2,
-  "unit": "本",
-  "expirationDate": "2026-06-08",
-  "memo": "買い足し済み"
-}
-```
-
-### レスポンス例
-
-```json
-{
-  "id": 2,
-  "name": "牛乳",
-  "categoryId": 4,
-  "storageLocationId": 1,
-  "quantity": 2,
-  "unit": "本",
-  "expirationDate": "2026-06-08",
-  "memo": "買い足し済み"
-}
-```
-
----
-
-## 4.5 食材削除
-
-### 基本情報
-
-| 項目     | 内容                      |
-| ------ | ----------------------- |
-| 機能     | 食材削除                    |
-| メソッド   | DELETE                  |
-| URL    | `/api/ingredients/{id}` |
-| 優先度    | A                       |
-| 使用テーブル | ingredients             |
+| 項目 | 内容 |
+|---|---|
+| 機能 | ログアウト |
+| メソッド | POST |
+| URL | `/api/auth/logout` |
+| 認証 | 必要 |
+| 優先度 | A |
+| 使用テーブル | なし、または token_blacklist |
 
 ### リクエスト例
 
 ```http
-DELETE /api/ingredients/1
+POST /api/auth/logout
+Authorization: Bearer xxxxx.yyyyy.zzzzz
+```
+
+### レスポンス例
+
+```json
+{
+  "message": "ログアウトしました。"
+}
+```
+
+### 処理概要
+
+JWT方式では、サーバー側でセッションを持たない場合、基本的にはフロント側でトークンを削除する。
+
+ただし、より安全にする場合は、ログアウト時にトークンを `token_blacklist` に登録し、以降そのトークンを使用できないようにする。
+
+今回の設計では、画面にログアウトがあるため、ログアウトAPIを用意する。
+
+---
+
+## 4.4 ログイン中ユーザー取得
+
+### 基本情報
+
+| 項目 | 内容 |
+|---|---|
+| 機能 | ログイン中ユーザー取得 |
+| メソッド | GET |
+| URL | `/api/auth/me` |
+| 認証 | 必要 |
+| 優先度 | A |
+| 使用テーブル | users |
+
+### レスポンス例
+
+```json
+{
+  "id": 1,
+  "name": "田中太郎",
+  "email": "taro@example.com",
+  "profileImageUrl": "/images/users/user-1.png"
+}
+```
+
+---
+
+# 5. API詳細設計：ユーザーAPI
+
+---
+
+## 5.1 ユーザー情報取得
+
+### 基本情報
+
+| 項目 | 内容 |
+|---|---|
+| 機能 | ユーザー情報取得 |
+| メソッド | GET |
+| URL | `/api/users/me` |
+| 認証 | 必要 |
+| 優先度 | A |
+| 使用テーブル | users |
+
+### レスポンス例
+
+```json
+{
+  "id": 1,
+  "name": "田中太郎",
+  "email": "taro@example.com",
+  "profileImageUrl": "/images/users/user-1.png",
+  "createdAt": "2026-06-01T10:00:00"
+}
+```
+
+---
+
+## 5.2 ユーザー情報更新
+
+### 基本情報
+
+| 項目 | 内容 |
+|---|---|
+| 機能 | ユーザー情報更新 |
+| メソッド | PUT |
+| URL | `/api/users/me` |
+| 認証 | 必要 |
+| 優先度 | B |
+| 使用テーブル | users |
+
+### リクエスト例
+
+```json
+{
+  "name": "田中太郎",
+  "profileImageUrl": "/images/users/user-1.png"
+}
+```
+
+### レスポンス例
+
+```json
+{
+  "id": 1,
+  "name": "田中太郎",
+  "email": "taro@example.com",
+  "profileImageUrl": "/images/users/user-1.png"
+}
+```
+
+---
+
+## 5.3 パスワード変更
+
+### 基本情報
+
+| 項目 | 内容 |
+|---|---|
+| 機能 | パスワード変更 |
+| メソッド | PUT |
+| URL | `/api/users/me/password` |
+| 認証 | 必要 |
+| 優先度 | B |
+| 使用テーブル | users |
+
+### リクエスト例
+
+```json
+{
+  "currentPassword": "password123",
+  "newPassword": "newPassword123"
+}
+```
+
+### レスポンス例
+
+```json
+{
+  "message": "パスワードを変更しました。"
+}
+```
+
+---
+
+## 5.4 ユーザー設定取得
+
+### 基本情報
+
+| 項目 | 内容 |
+|---|---|
+| 機能 | ユーザー設定取得 |
+| メソッド | GET |
+| URL | `/api/users/me/settings` |
+| 認証 | 必要 |
+| 優先度 | A |
+| 使用テーブル | user_settings |
+
+### レスポンス例
+
+```json
+{
+  "theme": "light",
+  "expirationWarningDays": 3,
+  "lowStockThreshold": 1,
+  "notificationEnabled": true
+}
+```
+
+---
+
+## 5.5 ユーザー設定更新
+
+### 基本情報
+
+| 項目 | 内容 |
+|---|---|
+| 機能 | ユーザー設定更新 |
+| メソッド | PUT |
+| URL | `/api/users/me/settings` |
+| 認証 | 必要 |
+| 優先度 | B |
+| 使用テーブル | user_settings |
+
+### リクエスト例
+
+```json
+{
+  "theme": "dark",
+  "expirationWarningDays": 5,
+  "lowStockThreshold": 2,
+  "notificationEnabled": false
+}
+```
+
+### レスポンス例
+
+```json
+{
+  "theme": "dark",
+  "expirationWarningDays": 5,
+  "lowStockThreshold": 2,
+  "notificationEnabled": false
+}
+```
+
+---
+
+# 6. API詳細設計：画像アップロードAPI
+
+---
+
+## 6.1 画像アップロード
+
+### 基本情報
+
+| 項目 | 内容 |
+|---|---|
+| 機能 | 画像アップロード |
+| メソッド | POST |
+| URL | `/api/files/images` |
+| 認証 | 必要 |
+| 優先度 | A |
+| Content-Type | multipart/form-data |
+| 使用テーブル | uploaded_files |
+
+### リクエスト例
+
+```http
+POST /api/files/images
+Content-Type: multipart/form-data
+Authorization: Bearer xxxxx.yyyyy.zzzzz
+
+file: sample.jpg
+uploadType: recipe
+```
+
+### リクエスト項目
+
+| 項目 | 型 | 必須 | 内容 |
+|---|---|---|---|
+| file | file | ○ | アップロードする画像 |
+| uploadType | string | ○ | `ingredient`, `recipe`, `user` のいずれか |
+
+### レスポンス例
+
+```json
+{
+  "id": 1,
+  "fileName": "20260601100000_sample.jpg",
+  "originalFileName": "sample.jpg",
+  "fileUrl": "/images/recipes/20260601100000_sample.jpg",
+  "uploadType": "recipe",
+  "contentType": "image/jpeg",
+  "fileSize": 204800
+}
+```
+
+### 処理概要
+
+1. ファイルが画像形式か確認する。
+2. ファイルサイズを確認する。
+3. 保存用ファイル名を生成する。
+4. サーバー上の画像保存ディレクトリに保存する。
+5. `uploaded_files` にファイル情報を登録する。
+6. 画像URLを返却する。
+
+---
+
+## 6.2 画像取得
+
+### 基本情報
+
+| 項目 | 内容 |
+|---|---|
+| 機能 | 画像取得 |
+| メソッド | GET |
+| URL | `/api/files/images/{fileName}` |
+| 認証 | 必要 |
+| 優先度 | B |
+| 使用テーブル | uploaded_files |
+
+### レスポンス
+
+画像ファイルをそのまま返す。
+
+```http
+Content-Type: image/jpeg
+```
+
+---
+
+## 6.3 画像削除
+
+### 基本情報
+
+| 項目 | 内容 |
+|---|---|
+| 機能 | 画像削除 |
+| メソッド | DELETE |
+| URL | `/api/files/images/{fileName}` |
+| 認証 | 必要 |
+| 優先度 | C |
+| 使用テーブル | uploaded_files |
+
+### レスポンス例
+
+```json
+{
+  "message": "画像を削除しました。"
+}
+```
+
+---
+
+# 7. API詳細設計：食材API
+
+---
+
+## 7.1 食材一覧取得
+
+### 基本情報
+
+| 項目 | 内容 |
+|---|---|
+| 機能 | 食材一覧取得 |
+| メソッド | GET |
+| URL | `/api/ingredients` |
+| 認証 | 必要 |
+| 優先度 | A |
+| 使用テーブル | ingredients, categories, storage_locations |
+
+### クエリパラメータ
+
+| パラメータ | 型 | 必須 | 説明 |
+|---|---|---|---|
+| keyword | string | 任意 | 食材名で検索する |
+| categoryId | number | 任意 | カテゴリIDで絞り込む |
+| storageLocationId | number | 任意 | 保存場所IDで絞り込む |
+| expirationStatus | string | 任意 | `expired`, `warning`, `normal` |
+| sort | string | 任意 | 並び替え項目 |
+| order | string | 任意 | `asc` または `desc` |
+
+### レスポンス例
+
+```json
+[
+  {
+    "id": 1,
+    "name": "牛乳",
+    "categoryId": 5,
+    "categoryName": "乳製品",
+    "storageLocationId": 1,
+    "storageLocationName": "冷蔵庫",
+    "quantity": 200,
+    "unit": "ml",
+    "expirationDate": "2026-06-03",
+    "expirationStatus": "期限間近",
+    "daysUntilExpiration": 2,
+    "imageUrl": "/images/ingredients/milk.jpg",
+    "memo": "低脂肪"
+  }
+]
+```
+
+---
+
+## 7.2 食材詳細取得
+
+```http
+GET /api/ingredients/{id}
+```
+
+### レスポンス例
+
+```json
+{
+  "id": 1,
+  "name": "牛乳",
+  "categoryId": 5,
+  "categoryName": "乳製品",
+  "storageLocationId": 1,
+  "storageLocationName": "冷蔵庫",
+  "quantity": 200,
+  "unit": "ml",
+  "expirationDate": "2026-06-03",
+  "expirationStatus": "期限間近",
+  "daysUntilExpiration": 2,
+  "imageUrl": "/images/ingredients/milk.jpg",
+  "memo": "低脂肪"
+}
+```
+
+---
+
+## 7.3 食材登録
+
+```http
+POST /api/ingredients
+```
+
+### リクエスト例
+
+```json
+{
+  "name": "牛乳",
+  "categoryId": 5,
+  "storageLocationId": 1,
+  "quantity": 1,
+  "unit": "本",
+  "expirationDate": "2026-06-05",
+  "imageUrl": "/images/ingredients/milk.jpg",
+  "memo": "低脂肪"
+}
+```
+
+### レスポンス例
+
+```json
+{
+  "id": 2,
+  "name": "牛乳",
+  "categoryId": 5,
+  "storageLocationId": 1,
+  "quantity": 1,
+  "unit": "本",
+  "expirationDate": "2026-06-05",
+  "imageUrl": "/images/ingredients/milk.jpg",
+  "memo": "低脂肪"
+}
+```
+
+---
+
+## 7.4 食材更新
+
+```http
+PUT /api/ingredients/{id}
+```
+
+---
+
+## 7.5 食材削除
+
+```http
+DELETE /api/ingredients/{id}
 ```
 
 ### レスポンス例
@@ -521,96 +991,45 @@ DELETE /api/ingredients/1
 
 ---
 
-## 4.6 期限間近食材取得
+## 7.6 最近登録した食材取得
 
-### 基本情報
+```http
+GET /api/ingredients/recent?limit=4
+```
 
-| 項目     | 内容                                         |
-| ------ | ------------------------------------------ |
-| 機能     | 期限間近食材取得                                   |
-| メソッド   | GET                                        |
-| URL    | `/api/ingredients/expiring-soon`           |
-| 優先度    | A                                          |
-| 使用テーブル | ingredients, categories, storage_locations |
+---
 
-### リクエスト例
+## 7.7 期限間近食材取得
 
 ```http
 GET /api/ingredients/expiring-soon
 ```
 
-### レスポンス例
-
-```json
-[
-  {
-    "id": 2,
-    "name": "牛乳",
-    "categoryName": "乳製品",
-    "storageLocationName": "冷蔵庫",
-    "quantity": 1,
-    "unit": "本",
-    "expirationDate": "2026-06-05",
-    "expirationStatus": "期限間近"
-  }
-]
-```
-
-### 判定条件
-
-```sql
-expiration_date >= CURRENT_DATE
-AND expiration_date <= CURRENT_DATE + 3
-```
-
 ---
 
-## 4.7 在庫切れ食材取得
-
-### 基本情報
-
-| 項目     | 内容                              |
-| ------ | ------------------------------- |
-| 機能     | 在庫切れ食材取得                        |
-| メソッド   | GET                             |
-| URL    | `/api/ingredients/out-of-stock` |
-| 優先度    | A/C                             |
-| 使用テーブル | ingredients                     |
-
-### リクエスト例
+## 7.8 在庫切れ食材取得
 
 ```http
 GET /api/ingredients/out-of-stock
 ```
 
-### レスポンス例
+---
 
-```json
-[
-  {
-    "id": 5,
-    "name": "玉ねぎ",
-    "quantity": 0,
-    "unit": "個"
-  }
-]
+## 7.9 残り少ない食材取得
+
+```http
+GET /api/ingredients/running-low
 ```
 
 ---
 
-# 5. API詳細設計：カテゴリAPI
+# 8. API詳細設計：カテゴリAPI
 
-## 5.1 カテゴリ一覧取得
+## 8.1 カテゴリ一覧取得
 
-### 基本情報
-
-| 項目     | 内容                |
-| ------ | ----------------- |
-| 機能     | カテゴリ一覧取得          |
-| メソッド   | GET               |
-| URL    | `/api/categories` |
-| 優先度    | A                 |
-| 使用テーブル | categories        |
+```http
+GET /api/categories
+```
 
 ### レスポンス例
 
@@ -619,234 +1038,83 @@ GET /api/ingredients/out-of-stock
   {
     "id": 1,
     "name": "野菜"
-  },
-  {
-    "id": 2,
-    "name": "肉"
   }
 ]
 ```
 
 ---
 
-## 5.2 カテゴリ登録
+## 8.2 カテゴリ登録
 
-### 基本情報
+```http
+POST /api/categories
+```
 
-| 項目     | 内容                |
-| ------ | ----------------- |
-| 機能     | カテゴリ登録            |
-| メソッド   | POST              |
-| URL    | `/api/categories` |
-| 優先度    | A                 |
-| 使用テーブル | categories        |
+---
+
+## 8.3 カテゴリ更新
+
+```http
+PUT /api/categories/{id}
+```
+
+---
+
+## 8.4 カテゴリ削除
+
+```http
+DELETE /api/categories/{id}
+```
+
+---
+
+# 9. API詳細設計：保存場所API
+
+## 9.1 保存場所一覧取得
+
+```http
+GET /api/storage-locations
+```
+
+---
+
+## 9.2 保存場所登録
+
+```http
+POST /api/storage-locations
+```
+
+---
+
+## 9.3 保存場所更新
+
+```http
+PUT /api/storage-locations/{id}
+```
+
+---
+
+## 9.4 保存場所削除
+
+```http
+DELETE /api/storage-locations/{id}
+```
+
+---
+
+# 10. API詳細設計：消費API
+
+## 10.1 消費登録
+
+```http
+POST /api/ingredients/{id}/consume
+```
 
 ### リクエスト例
 
 ```json
 {
-  "name": "果物"
-}
-```
-
-### レスポンス例
-
-```json
-{
-  "id": 10,
-  "name": "果物"
-}
-```
-
----
-
-## 5.3 カテゴリ更新
-
-### 基本情報
-
-| 項目     | 内容                     |
-| ------ | ---------------------- |
-| 機能     | カテゴリ更新                 |
-| メソッド   | PUT                    |
-| URL    | `/api/categories/{id}` |
-| 優先度    | B                      |
-| 使用テーブル | categories             |
-
-### リクエスト例
-
-```json
-{
-  "name": "果物・フルーツ"
-}
-```
-
-### レスポンス例
-
-```json
-{
-  "id": 10,
-  "name": "果物・フルーツ"
-}
-```
-
----
-
-## 5.4 カテゴリ削除
-
-### 基本情報
-
-| 項目     | 内容                     |
-| ------ | ---------------------- |
-| 機能     | カテゴリ削除                 |
-| メソッド   | DELETE                 |
-| URL    | `/api/categories/{id}` |
-| 優先度    | B                      |
-| 使用テーブル | categories             |
-
-### レスポンス例
-
-```json
-{
-  "message": "カテゴリを削除しました。"
-}
-```
-
----
-
-# 6. API詳細設計：保存場所API
-
-## 6.1 保存場所一覧取得
-
-### 基本情報
-
-| 項目     | 内容                       |
-| ------ | ------------------------ |
-| 機能     | 保存場所一覧取得                 |
-| メソッド   | GET                      |
-| URL    | `/api/storage-locations` |
-| 優先度    | A/B                      |
-| 使用テーブル | storage_locations        |
-
-### レスポンス例
-
-```json
-[
-  {
-    "id": 1,
-    "name": "冷蔵庫"
-  },
-  {
-    "id": 2,
-    "name": "冷凍庫"
-  }
-]
-```
-
----
-
-## 6.2 保存場所登録
-
-### 基本情報
-
-| 項目     | 内容                       |
-| ------ | ------------------------ |
-| 機能     | 保存場所登録                   |
-| メソッド   | POST                     |
-| URL    | `/api/storage-locations` |
-| 優先度    | B                        |
-| 使用テーブル | storage_locations        |
-
-### リクエスト例
-
-```json
-{
-  "name": "お菓子棚"
-}
-```
-
-### レスポンス例
-
-```json
-{
-  "id": 6,
-  "name": "お菓子棚"
-}
-```
-
----
-
-## 6.3 保存場所更新
-
-### 基本情報
-
-| 項目     | 内容                            |
-| ------ | ----------------------------- |
-| 機能     | 保存場所更新                        |
-| メソッド   | PUT                           |
-| URL    | `/api/storage-locations/{id}` |
-| 優先度    | B                             |
-| 使用テーブル | storage_locations             |
-
-### リクエスト例
-
-```json
-{
-  "name": "冷蔵庫上段"
-}
-```
-
-### レスポンス例
-
-```json
-{
-  "id": 1,
-  "name": "冷蔵庫上段"
-}
-```
-
----
-
-## 6.4 保存場所削除
-
-### 基本情報
-
-| 項目     | 内容                            |
-| ------ | ----------------------------- |
-| 機能     | 保存場所削除                        |
-| メソッド   | DELETE                        |
-| URL    | `/api/storage-locations/{id}` |
-| 優先度    | B                             |
-| 使用テーブル | storage_locations             |
-
-### レスポンス例
-
-```json
-{
-  "message": "保存場所を削除しました。"
-}
-```
-
----
-
-# 7. API詳細設計：消費API
-
-## 7.1 消費登録
-
-### 基本情報
-
-| 項目     | 内容                              |
-| ------ | ------------------------------- |
-| 機能     | 消費登録                            |
-| メソッド   | POST                            |
-| URL    | `/api/ingredients/{id}/consume` |
-| 優先度    | A                               |
-| 使用テーブル | consumption_logs, ingredients   |
-
-### リクエスト例
-
-```json
-{
-  "consumedQuantity": 2,
+  "consumedQuantity": 1,
   "consumedDate": "2026-06-01",
   "memo": "朝食で使用"
 }
@@ -856,98 +1124,39 @@ GET /api/ingredients/out-of-stock
 
 ```json
 {
-  "message": "消費登録が完了しました。",
-  "ingredientId": 1,
-  "remainingQuantity": 4
+  "id": 1,
+  "ingredientId": 2,
+  "consumedQuantity": 1,
+  "consumedDate": "2026-06-01",
+  "remainingQuantity": 5
 }
 ```
 
-### 処理概要
-
-1. 対象の食材が存在するか確認する。
-2. `consumption_logs` に消費履歴を登録する。
-3. `ingredients.quantity` を `consumedQuantity` 分だけ減らす。
-4. 上記処理はトランザクションで実行する。
-
-### 注意点
-
-消費数が現在の在庫数を超える場合は、エラーとする。
-
 ---
 
-## 7.2 消費履歴一覧取得
+## 10.2 消費履歴一覧取得
 
-### 基本情報
-
-| 項目     | 内容                            |
-| ------ | ----------------------------- |
-| 機能     | 消費履歴一覧取得                      |
-| メソッド   | GET                           |
-| URL    | `/api/consumption-logs`       |
-| 優先度    | B                             |
-| 使用テーブル | consumption_logs, ingredients |
-
-### レスポンス例
-
-```json
-[
-  {
-    "id": 1,
-    "ingredientId": 1,
-    "ingredientName": "卵",
-    "consumedQuantity": 2,
-    "unit": "個",
-    "consumedDate": "2026-06-01",
-    "memo": "朝食で使用"
-  }
-]
+```http
+GET /api/consumption-logs
 ```
 
 ---
 
-## 7.3 食材別消費履歴取得
+## 10.3 食材別消費履歴取得
 
-### 基本情報
-
-| 項目     | 内容                                       |
-| ------ | ---------------------------------------- |
-| 機能     | 食材別消費履歴取得                                |
-| メソッド   | GET                                      |
-| URL    | `/api/ingredients/{id}/consumption-logs` |
-| 優先度    | B                                        |
-| 使用テーブル | consumption_logs, ingredients            |
-
-### レスポンス例
-
-```json
-[
-  {
-    "id": 1,
-    "ingredientId": 1,
-    "ingredientName": "卵",
-    "consumedQuantity": 2,
-    "unit": "個",
-    "consumedDate": "2026-06-01",
-    "memo": "朝食で使用"
-  }
-]
+```http
+GET /api/ingredients/{id}/consumption-logs
 ```
 
 ---
 
-# 8. API詳細設計：廃棄API
+# 11. API詳細設計：廃棄API
 
-## 8.1 廃棄登録
+## 11.1 廃棄登録
 
-### 基本情報
-
-| 項目     | 内容                              |
-| ------ | ------------------------------- |
-| 機能     | 廃棄登録                            |
-| メソッド   | POST                            |
-| URL    | `/api/ingredients/{id}/dispose` |
-| 優先度    | A                               |
-| 使用テーブル | disposal_logs, ingredients      |
+```http
+POST /api/ingredients/{id}/dispose
+```
 
 ### リクエスト例
 
@@ -955,1114 +1164,551 @@ GET /api/ingredients/out-of-stock
 {
   "disposedQuantity": 1,
   "disposedDate": "2026-06-01",
-  "reason": "賞味期限切れ",
-  "memo": "においが気になった"
-}
-```
-
-### レスポンス例
-
-```json
-{
-  "message": "廃棄登録が完了しました。",
-  "ingredientId": 1,
-  "remainingQuantity": 3
-}
-```
-
-### 処理概要
-
-1. 対象の食材が存在するか確認する。
-2. `disposal_logs` に廃棄履歴を登録する。
-3. `ingredients.quantity` を `disposedQuantity` 分だけ減らす。
-4. 上記処理はトランザクションで実行する。
-
-### 注意点
-
-廃棄数が現在の在庫数を超える場合は、エラーとする。
-
----
-
-## 8.2 廃棄履歴一覧取得
-
-### 基本情報
-
-| 項目     | 内容                         |
-| ------ | -------------------------- |
-| 機能     | 廃棄履歴一覧取得                   |
-| メソッド   | GET                        |
-| URL    | `/api/disposal-logs`       |
-| 優先度    | A                          |
-| 使用テーブル | disposal_logs, ingredients |
-
-### レスポンス例
-
-```json
-[
-  {
-    "id": 1,
-    "ingredientId": 2,
-    "ingredientName": "牛乳",
-    "disposedQuantity": 1,
-    "unit": "本",
-    "disposedDate": "2026-06-01",
-    "reason": "賞味期限切れ",
-    "memo": "においが気になった"
-  }
-]
-```
-
----
-
-## 8.3 食材別廃棄履歴取得
-
-### 基本情報
-
-| 項目     | 内容                                    |
-| ------ | ------------------------------------- |
-| 機能     | 食材別廃棄履歴取得                             |
-| メソッド   | GET                                   |
-| URL    | `/api/ingredients/{id}/disposal-logs` |
-| 優先度    | B                                     |
-| 使用テーブル | disposal_logs, ingredients            |
-
-### レスポンス例
-
-```json
-[
-  {
-    "id": 1,
-    "ingredientId": 2,
-    "ingredientName": "牛乳",
-    "disposedQuantity": 1,
-    "unit": "本",
-    "disposedDate": "2026-06-01",
-    "reason": "賞味期限切れ",
-    "memo": "においが気になった"
-  }
-]
-```
-
----
-
-# 9. API詳細設計：レシピAPI
-
-## 9.1 レシピ一覧取得
-
-### 基本情報
-
-| 項目     | 内容             |
-| ------ | -------------- |
-| 機能     | レシピ一覧取得        |
-| メソッド   | GET            |
-| URL    | `/api/recipes` |
-| 優先度    | A              |
-| 使用テーブル | recipes        |
-
-### レスポンス例
-
-```json
-[
-  {
-    "id": 1,
-    "name": "卵焼き",
-    "memo": "朝食向け"
-  },
-  {
-    "id": 2,
-    "name": "野菜炒め",
-    "memo": "余り野菜向け"
-  }
-]
-```
-
----
-
-## 9.2 レシピ詳細取得
-
-### 基本情報
-
-| 項目     | 内容                          |
-| ------ | --------------------------- |
-| 機能     | レシピ詳細取得                     |
-| メソッド   | GET                         |
-| URL    | `/api/recipes/{id}`         |
-| 優先度    | A                           |
-| 使用テーブル | recipes, recipe_ingredients |
-
-### レスポンス例
-
-```json
-{
-  "id": 1,
-  "name": "卵焼き",
-  "description": "卵を溶いて焼く。",
-  "memo": "朝食向け",
-  "ingredients": [
-    {
-      "ingredientName": "卵",
-      "requiredQuantity": 2,
-      "unit": "個"
-    },
-    {
-      "ingredientName": "醤油",
-      "requiredQuantity": 1,
-      "unit": "小さじ"
-    }
-  ]
+  "reason": "消費期限切れ",
+  "memo": "傷んでいたため"
 }
 ```
 
 ---
 
-## 9.3 レシピ登録
-
-### 基本情報
-
-| 項目     | 内容                          |
-| ------ | --------------------------- |
-| 機能     | レシピ登録                       |
-| メソッド   | POST                        |
-| URL    | `/api/recipes`              |
-| 優先度    | A                           |
-| 使用テーブル | recipes, recipe_ingredients |
-
-### リクエスト例
-
-```json
-{
-  "name": "卵焼き",
-  "description": "卵を溶いて焼く。",
-  "memo": "朝食向け",
-  "ingredients": [
-    {
-      "ingredientName": "卵",
-      "requiredQuantity": 2,
-      "unit": "個"
-    },
-    {
-      "ingredientName": "醤油",
-      "requiredQuantity": 1,
-      "unit": "小さじ"
-    }
-  ]
-}
-```
-
-### レスポンス例
-
-```json
-{
-  "id": 1,
-  "name": "卵焼き",
-  "description": "卵を溶いて焼く。",
-  "memo": "朝食向け",
-  "ingredients": [
-    {
-      "ingredientName": "卵",
-      "requiredQuantity": 2,
-      "unit": "個"
-    },
-    {
-      "ingredientName": "醤油",
-      "requiredQuantity": 1,
-      "unit": "小さじ"
-    }
-  ]
-}
-```
-
-### 処理概要
-
-1. `recipes` にレシピ本体を登録する。
-2. `recipe_ingredients` に使用食材を登録する。
-3. 上記処理はトランザクションで実行する。
-
----
-
-## 9.4 レシピ更新
-
-### 基本情報
-
-| 項目     | 内容                          |
-| ------ | --------------------------- |
-| 機能     | レシピ更新                       |
-| メソッド   | PUT                         |
-| URL    | `/api/recipes/{id}`         |
-| 優先度    | B                           |
-| 使用テーブル | recipes, recipe_ingredients |
-
-### リクエスト例
-
-```json
-{
-  "name": "甘い卵焼き",
-  "description": "卵に砂糖を入れて焼く。",
-  "memo": "弁当向け",
-  "ingredients": [
-    {
-      "ingredientName": "卵",
-      "requiredQuantity": 2,
-      "unit": "個"
-    },
-    {
-      "ingredientName": "砂糖",
-      "requiredQuantity": 1,
-      "unit": "小さじ"
-    }
-  ]
-}
-```
-
-### 処理概要
-
-1. `recipes` のレシピ本体を更新する。
-2. 既存の `recipe_ingredients` を削除する。
-3. 新しい使用食材を `recipe_ingredients` に登録する。
-4. 上記処理はトランザクションで実行する。
-
----
-
-## 9.5 レシピ削除
-
-### 基本情報
-
-| 項目     | 内容                          |
-| ------ | --------------------------- |
-| 機能     | レシピ削除                       |
-| メソッド   | DELETE                      |
-| URL    | `/api/recipes/{id}`         |
-| 優先度    | B                           |
-| 使用テーブル | recipes, recipe_ingredients |
-
-### レスポンス例
-
-```json
-{
-  "message": "レシピを削除しました。"
-}
-```
-
----
-
-## 9.6 登録食材からレシピ提案
-
-### 基本情報
-
-| 項目     | 内容                                       |
-| ------ | ---------------------------------------- |
-| 機能     | 登録食材からレシピ提案                              |
-| メソッド   | GET                                      |
-| URL    | `/api/recipes/suggestions`               |
-| 優先度    | B                                        |
-| 使用テーブル | ingredients, recipes, recipe_ingredients |
-
-### レスポンス例
-
-```json
-[
-  {
-    "id": 1,
-    "name": "卵焼き",
-    "matchedIngredients": ["卵"],
-    "memo": "朝食向け"
-  }
-]
-```
-
-### 処理概要
-
-1. 在庫がある食材を `ingredients` から取得する。
-2. `recipe_ingredients.ingredient_name` と食材名が一致するレシピを取得する。
-3. 一致したレシピを候補として返却する。
-
----
-
-## 9.7 期限間近食材優先レシピ提案
-
-### 基本情報
-
-| 項目     | 内容                                       |
-| ------ | ---------------------------------------- |
-| 機能     | 期限間近食材を優先したレシピ提案                         |
-| メソッド   | GET                                      |
-| URL    | `/api/recipes/suggestions/expiring-soon` |
-| 優先度    | B                                        |
-| 使用テーブル | ingredients, recipes, recipe_ingredients |
-
-### レスポンス例
-
-```json
-[
-  {
-    "id": 3,
-    "name": "牛乳スープ",
-    "matchedIngredients": ["牛乳"],
-    "memo": "期限間近の牛乳を使える"
-  }
-]
-```
-
-### 処理概要
-
-1. 期限間近の食材を `ingredients` から取得する。
-2. その食材名と一致する `recipe_ingredients` を検索する。
-3. 該当レシピを候補として返却する。
-
----
-
-# 10. API詳細設計：食材テンプレートAPI
-
-## 10.1 テンプレート一覧取得
-
-### 基本情報
-
-| 項目     | 内容                                                  |
-| ------ | --------------------------------------------------- |
-| 機能     | テンプレート一覧取得                                          |
-| メソッド   | GET                                                 |
-| URL    | `/api/ingredient-templates`                         |
-| 優先度    | A                                                   |
-| 使用テーブル | ingredient_templates, categories, storage_locations |
-
-### レスポンス例
-
-```json
-[
-  {
-    "id": 1,
-    "name": "卵",
-    "categoryId": 5,
-    "categoryName": "卵",
-    "storageLocationId": 1,
-    "storageLocationName": "冷蔵庫",
-    "defaultQuantity": 10,
-    "unit": "個",
-    "memo": "よく買う"
-  }
-]
-```
-
----
-
-## 10.2 テンプレート登録
-
-### 基本情報
-
-| 項目     | 内容                          |
-| ------ | --------------------------- |
-| 機能     | テンプレート登録                    |
-| メソッド   | POST                        |
-| URL    | `/api/ingredient-templates` |
-| 優先度    | A                           |
-| 使用テーブル | ingredient_templates        |
-
-### リクエスト例
-
-```json
-{
-  "name": "卵",
-  "categoryId": 5,
-  "storageLocationId": 1,
-  "defaultQuantity": 10,
-  "unit": "個",
-  "memo": "よく買う"
-}
-```
-
-### レスポンス例
-
-```json
-{
-  "id": 1,
-  "name": "卵",
-  "categoryId": 5,
-  "storageLocationId": 1,
-  "defaultQuantity": 10,
-  "unit": "個",
-  "memo": "よく買う"
-}
-```
-
----
-
-## 10.3 テンプレート更新
-
-### 基本情報
-
-| 項目     | 内容                               |
-| ------ | -------------------------------- |
-| 機能     | テンプレート更新                         |
-| メソッド   | PUT                              |
-| URL    | `/api/ingredient-templates/{id}` |
-| 優先度    | B                                |
-| 使用テーブル | ingredient_templates             |
-
-### リクエスト例
-
-```json
-{
-  "name": "卵",
-  "categoryId": 5,
-  "storageLocationId": 1,
-  "defaultQuantity": 12,
-  "unit": "個",
-  "memo": "毎週買う"
-}
-```
-
----
-
-## 10.4 テンプレート削除
-
-### 基本情報
-
-| 項目     | 内容                               |
-| ------ | -------------------------------- |
-| 機能     | テンプレート削除                         |
-| メソッド   | DELETE                           |
-| URL    | `/api/ingredient-templates/{id}` |
-| 優先度    | B                                |
-| 使用テーブル | ingredient_templates             |
-
-### レスポンス例
-
-```json
-{
-  "message": "テンプレートを削除しました。"
-}
-```
-
----
-
-## 10.5 テンプレートから食材追加
-
-### 基本情報
-
-| 項目     | 内容                                                 |
-| ------ | -------------------------------------------------- |
-| 機能     | テンプレートから食材追加                                       |
-| メソッド   | POST                                               |
-| URL    | `/api/ingredient-templates/{id}/create-ingredient` |
-| 優先度    | A                                                  |
-| 使用テーブル | ingredient_templates, ingredients                  |
-
-### リクエスト例
-
-```json
-{
-  "expirationDate": "2026-06-10",
-  "quantity": 10,
-  "memo": "セールで購入"
-}
-```
-
-### レスポンス例
-
-```json
-{
-  "id": 3,
-  "name": "卵",
-  "categoryId": 5,
-  "storageLocationId": 1,
-  "quantity": 10,
-  "unit": "個",
-  "expirationDate": "2026-06-10",
-  "memo": "セールで購入"
-}
-```
-
-### 処理概要
-
-1. `ingredient_templates` からテンプレート情報を取得する。
-2. リクエストの `expirationDate`、`quantity`、`memo` を反映する。
-3. `ingredients` に新しい食材として登録する。
-
----
-
-# 11. API詳細設計：買い物リストAPI
-
-## 11.1 買い物リスト一覧取得
-
-### 基本情報
-
-| 項目     | 内容                         |
-| ------ | -------------------------- |
-| 機能     | 買い物リスト一覧取得                 |
-| メソッド   | GET                        |
-| URL    | `/api/shopping-list-items` |
-| 優先度    | B                          |
-| 使用テーブル | shopping_list_items        |
-
-### レスポンス例
-
-```json
-[
-  {
-    "id": 1,
-    "name": "牛乳",
-    "quantity": 1,
-    "unit": "本",
-    "isPurchased": false,
-    "memo": "低脂肪"
-  }
-]
-```
-
----
-
-## 11.2 買い物リスト追加
-
-### 基本情報
-
-| 項目     | 内容                         |
-| ------ | -------------------------- |
-| 機能     | 買い物リスト追加                   |
-| メソッド   | POST                       |
-| URL    | `/api/shopping-list-items` |
-| 優先度    | B                          |
-| 使用テーブル | shopping_list_items        |
-
-### リクエスト例
-
-```json
-{
-  "name": "牛乳",
-  "quantity": 1,
-  "unit": "本",
-  "memo": "低脂肪"
-}
-```
-
-### レスポンス例
-
-```json
-{
-  "id": 1,
-  "name": "牛乳",
-  "quantity": 1,
-  "unit": "本",
-  "isPurchased": false,
-  "memo": "低脂肪"
-}
-```
-
----
-
-## 11.3 買い物リスト更新
-
-### 基本情報
-
-| 項目     | 内容                              |
-| ------ | ------------------------------- |
-| 機能     | 買い物リスト更新                        |
-| メソッド   | PUT                             |
-| URL    | `/api/shopping-list-items/{id}` |
-| 優先度    | C                               |
-| 使用テーブル | shopping_list_items             |
-
-### リクエスト例
-
-```json
-{
-  "name": "牛乳",
-  "quantity": 2,
-  "unit": "本",
-  "isPurchased": false,
-  "memo": "まとめ買い"
-}
-```
-
----
-
-## 11.4 買い物リスト削除
-
-### 基本情報
-
-| 項目     | 内容                              |
-| ------ | ------------------------------- |
-| 機能     | 買い物リスト削除                        |
-| メソッド   | DELETE                          |
-| URL    | `/api/shopping-list-items/{id}` |
-| 優先度    | C                               |
-| 使用テーブル | shopping_list_items             |
-
-### レスポンス例
-
-```json
-{
-  "message": "買い物リストを削除しました。"
-}
-```
-
----
-
-## 11.5 購入済み登録
-
-### 基本情報
-
-| 項目     | 内容                                        |
-| ------ | ----------------------------------------- |
-| 機能     | 購入済み登録                                    |
-| メソッド   | PATCH                                     |
-| URL    | `/api/shopping-list-items/{id}/purchased` |
-| 優先度    | C                                         |
-| 使用テーブル | shopping_list_items                       |
-
-### リクエスト例
-
-```json
-{
-  "isPurchased": true
-}
-```
-
-### レスポンス例
-
-```json
-{
-  "id": 1,
-  "name": "牛乳",
-  "quantity": 1,
-  "unit": "本",
-  "isPurchased": true,
-  "memo": "低脂肪"
-}
-```
-
----
-
-# 12. API詳細設計：ダッシュボードAPI
-
-## 12.1 集計情報取得
-
-### 基本情報
-
-| 項目     | 内容                                           |
-| ------ | -------------------------------------------- |
-| 機能     | 集計情報取得                                       |
-| メソッド   | GET                                          |
-| URL    | `/api/dashboard/summary`                     |
-| 優先度    | A                                            |
-| 使用テーブル | consumption_logs, disposal_logs, ingredients |
-
-### レスポンス例
-
-```json
-{
-  "totalConsumedThisMonth": 12,
-  "totalDisposedThisMonth": 3,
-  "consumptionRate": 80.0,
-  "disposalRate": 20.0,
-  "expiringSoonCount": 5,
-  "expiredCount": 2
-}
-```
-
-### 計算内容
-
-| 項目                     | 内容                     |
-| ---------------------- | ---------------------- |
-| totalConsumedThisMonth | 今月の消費数合計               |
-| totalDisposedThisMonth | 今月の廃棄数合計               |
-| consumptionRate        | 消費数 ÷ 消費数と廃棄数の合計 × 100 |
-| disposalRate           | 廃棄数 ÷ 消費数と廃棄数の合計 × 100 |
-| expiringSoonCount      | 期限間近の食材数               |
-| expiredCount           | 期限切れの食材数               |
-
----
-
-## 12.2 よく廃棄される食材ランキング取得
-
-### 基本情報
-
-| 項目     | 内容                                |
-| ------ | --------------------------------- |
-| 機能     | よく廃棄される食材ランキング取得                  |
-| メソッド   | GET                               |
-| URL    | `/api/dashboard/disposal-ranking` |
-| 優先度    | C                                 |
-| 使用テーブル | disposal_logs, ingredients        |
-
-### レスポンス例
-
-```json
-[
-  {
-    "ingredientName": "牛乳",
-    "totalDisposedQuantity": 5,
-    "unit": "本"
-  },
-  {
-    "ingredientName": "キャベツ",
-    "totalDisposedQuantity": 3,
-    "unit": "個"
-  }
-]
-```
-
----
-
-## 12.3 期限切れしやすいカテゴリ取得
-
-### 基本情報
-
-| 項目     | 内容                                        |
-| ------ | ----------------------------------------- |
-| 機能     | 期限切れしやすいカテゴリ取得                            |
-| メソッド   | GET                                       |
-| URL    | `/api/dashboard/expired-category-ranking` |
-| 優先度    | C                                         |
-| 使用テーブル | disposal_logs, ingredients, categories    |
-
-### レスポンス例
-
-```json
-[
-  {
-    "categoryName": "乳製品",
-    "disposedCount": 4
-  },
-  {
-    "categoryName": "野菜",
-    "disposedCount": 3
-  }
-]
-```
-
----
-
-## 12.4 月別消費・廃棄グラフ用データ取得
-
-### 基本情報
-
-| 項目     | 内容                              |
-| ------ | ------------------------------- |
-| 機能     | 月別消費・廃棄グラフ用データ取得                |
-| メソッド   | GET                             |
-| URL    | `/api/dashboard/monthly-stats`  |
-| 優先度    | B                               |
-| 使用テーブル | consumption_logs, disposal_logs |
-
-### レスポンス例
-
-```json
-[
-  {
-    "month": "2026-04",
-    "consumedQuantity": 20,
-    "disposedQuantity": 5
-  },
-  {
-    "month": "2026-05",
-    "consumedQuantity": 24,
-    "disposedQuantity": 3
-  },
-  {
-    "month": "2026-06",
-    "consumedQuantity": 12,
-    "disposedQuantity": 3
-  }
-]
-```
-
----
-
-# 13. 共通レスポンス方針
-
-## 13.1 成功時レスポンス
-
-登録・更新系APIでは、登録後または更新後のデータを返却する。
-React側で画面更新しやすくするためである。
-
-### 例
-
-```json
-{
-  "id": 1,
-  "name": "卵"
-}
-```
-
----
-
-## 13.2 削除時レスポンス
-
-削除成功時は、メッセージを返却する。
-
-```json
-{
-  "message": "削除しました。"
-}
-```
-
-または、本文なしの `204 No Content` としてもよい。
-本アプリでは、フロントエンド側で扱いやすいようにメッセージを返却する方針とする。
-
----
-
-# 14. エラーレスポンス方針
-
-## 14.1 HTTPステータス
-
-| HTTPステータス | 意味                    | 使用場面         |
-| --------: | --------------------- | ------------ |
-|       200 | OK                    | 取得・更新成功      |
-|       201 | Created               | 登録成功         |
-|       400 | Bad Request           | 入力値エラー       |
-|       404 | Not Found             | 対象データなし      |
-|       409 | Conflict              | データ重複、在庫不足など |
-|       500 | Internal Server Error | サーバー側エラー     |
-
----
-
-## 14.2 エラーレスポンス例
-
-```json
-{
-  "error": "入力値が不正です。",
-  "details": "食材名は必須です。"
-}
-```
-
----
-
-## 14.3 主なエラー例
-
-| API     | エラー内容          | ステータス |
-| ------- | -------------- | ----: |
-| 食材登録    | 食材名が未入力        |   400 |
-| 食材詳細取得  | 指定IDの食材が存在しない  |   404 |
-| 消費登録    | 消費数が在庫数を超えている  |   409 |
-| 廃棄登録    | 廃棄数が在庫数を超えている  |   409 |
-| カテゴリ登録  | 同名カテゴリが存在する    |   409 |
-| 保存場所登録  | 同名保存場所が存在する    |   409 |
-| レシピ詳細取得 | 指定IDのレシピが存在しない |   404 |
-
----
-
-# 15. Controller構成案
-
-Spring Boot側のControllerは、機能単位で分割する。
-
-```text
-controller/
-├─ IngredientController.java
-├─ CategoryController.java
-├─ StorageLocationController.java
-├─ ConsumptionLogController.java
-├─ DisposalLogController.java
-├─ RecipeController.java
-├─ IngredientTemplateController.java
-├─ ShoppingListController.java
-└─ DashboardController.java
-```
-
----
-
-# 16. 実装順序
-
-## 16.1 第1段階：マスタ・食材管理
-
-まず、食材登録に必要なマスタ系APIを作成する。
+## 11.2 廃棄履歴一覧取得
 
 ```http
-GET  /api/categories
-POST /api/categories
-
-GET  /api/storage-locations
-
-GET    /api/ingredients
-GET    /api/ingredients/{id}
-POST   /api/ingredients
-PUT    /api/ingredients/{id}
-DELETE /api/ingredients/{id}
+GET /api/disposal-logs
 ```
 
 ---
 
-## 16.2 第2段階：消費・廃棄
-
-次に、在庫数を更新する操作を作成する。
+## 11.3 食材別廃棄履歴取得
 
 ```http
-POST /api/ingredients/{id}/consume
-POST /api/ingredients/{id}/dispose
-GET  /api/disposal-logs
+GET /api/ingredients/{id}/disposal-logs
 ```
 
 ---
 
-## 16.3 第3段階：ダッシュボード
+# 12. API詳細設計：食材テンプレートAPI
 
-食品ロス削減状況を表示するAPIを作成する。
+## 12.1 テンプレート一覧取得
 
 ```http
-GET /api/dashboard/summary
+GET /api/ingredient-templates
 ```
 
 ---
 
-## 16.4 第4段階：レシピ・テンプレート
-
-余裕が出てから、レシピとテンプレート機能を作成する。
+## 12.2 テンプレート詳細取得
 
 ```http
-GET  /api/recipes
-GET  /api/recipes/{id}
-POST /api/recipes
+GET /api/ingredient-templates/{id}
+```
 
-GET  /api/ingredient-templates
+---
+
+## 12.3 テンプレート登録
+
+```http
 POST /api/ingredient-templates
+```
+
+---
+
+## 12.4 テンプレート更新
+
+```http
+PUT /api/ingredient-templates/{id}
+```
+
+---
+
+## 12.5 テンプレート削除
+
+```http
+DELETE /api/ingredient-templates/{id}
+```
+
+---
+
+## 12.6 テンプレートから食材追加
+
+```http
 POST /api/ingredient-templates/{id}/create-ingredient
 ```
 
 ---
 
-## 16.5 第5段階：買い物リスト
+# 13. API詳細設計：レシピAPI
 
-最後に、買い物リスト機能を作成する。
+## 13.1 レシピ一覧取得
 
 ```http
-GET    /api/shopping-list-items
-POST   /api/shopping-list-items
-PUT    /api/shopping-list-items/{id}
+GET /api/recipes
+```
+
+### レスポンス例
+
+```json
+[
+  {
+    "id": 1,
+    "title": "彩り温野菜のハーブロースト",
+    "subtitle": "冷蔵庫の整理にもぴったり",
+    "description": "冷蔵庫に余りがちな根菜類を使う一品です。",
+    "category": "主菜 / 洋食",
+    "cookingTimeMinutes": 30,
+    "imageUrl": "/images/recipes/roast-vegetables.jpg",
+    "isDraft": false,
+    "tags": ["野菜", "時短"],
+    "ingredients": ["じゃがいも", "人参"]
+  }
+]
+```
+
+---
+
+## 13.2 レシピ詳細取得
+
+```http
+GET /api/recipes/{id}
+```
+
+---
+
+## 13.3 レシピ登録
+
+```http
+POST /api/recipes
+```
+
+### リクエスト例
+
+```json
+{
+  "title": "彩り温野菜のハーブロースト",
+  "subtitle": "冷蔵庫の整理にもぴったり",
+  "description": "冷蔵庫に余りがちな根菜類を中心に使う一品です。",
+  "category": "主菜 / 洋食",
+  "cookingTimeMinutes": 30,
+  "imageUrl": "/images/recipes/roast-vegetables.jpg",
+  "memo": "ハーブは好みで調整してください。",
+  "isDraft": false,
+  "ingredients": [
+    {
+      "ingredientName": "じゃがいも",
+      "requiredQuantity": 2,
+      "unit": "個",
+      "displayOrder": 1
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "野菜の下準備",
+      "instruction": "じゃがいも、人参は一口大に切ります。"
+    }
+  ],
+  "tags": ["野菜", "主菜"]
+}
+```
+
+---
+
+## 13.4 レシピ更新
+
+```http
+PUT /api/recipes/{id}
+```
+
+---
+
+## 13.5 レシピ削除
+
+```http
+DELETE /api/recipes/{id}
+```
+
+---
+
+## 13.6 下書きレシピ一覧取得
+
+```http
+GET /api/recipes/drafts
+```
+
+---
+
+## 13.7 レシピから買い物リスト追加
+
+```http
+POST /api/recipes/{id}/add-to-shopping-list
+```
+
+### リクエスト例
+
+```json
+{
+  "ingredientIds": [1, 2, 3]
+}
+```
+
+### レスポンス例
+
+```json
+{
+  "message": "買い物リストに追加しました。",
+  "addedCount": 3
+}
+```
+
+---
+
+## 13.8 登録食材からレシピ提案
+
+```http
+GET /api/recipes/suggestions
+```
+
+---
+
+## 13.9 期限間近食材優先レシピ提案
+
+```http
+GET /api/recipes/suggestions/expiring-soon
+```
+
+---
+
+# 14. API詳細設計：買い物リストAPI
+
+## 14.1 買い物リスト一覧取得
+
+```http
+GET /api/shopping-list-items
+```
+
+---
+
+## 14.2 買い物リスト追加
+
+```http
+POST /api/shopping-list-items
+```
+
+---
+
+## 14.3 買い物リスト更新
+
+```http
+PUT /api/shopping-list-items/{id}
+```
+
+---
+
+## 14.4 買い物リスト削除
+
+```http
 DELETE /api/shopping-list-items/{id}
-PATCH  /api/shopping-list-items/{id}/purchased
 ```
 
 ---
 
-# 17. 設計上の補足
-
-## 17.1 消費・廃棄APIはトランザクションで処理する
-
-消費登録と廃棄登録は、ログ登録と在庫更新をセットで行う。
-
-例えば消費登録では、以下の2つの処理を行う。
-
-1. `consumption_logs` に消費履歴を登録する。
-2. `ingredients.quantity` を減らす。
-
-どちらか片方だけ成功するとデータ不整合が起きるため、Spring Boot側では `@Transactional` を使用する。
-
----
-
-## 17.2 消費・廃棄APIのURL設計
-
-消費・廃棄は、ログを直接登録するというよりも「特定の食材に対して消費・廃棄を行う」操作である。
-
-そのため、以下のURLを採用する。
+## 14.5 購入済み状態更新
 
 ```http
-POST /api/ingredients/{id}/consume
-POST /api/ingredients/{id}/dispose
+PATCH /api/shopping-list-items/{id}/purchased
 ```
-
-単純に以下のようなURLにはしない。
-
-```http
-POST /api/consumption-logs
-POST /api/disposal-logs
-```
-
-理由は、React側から見た操作が「この食材を消費する」「この食材を廃棄する」だからである。
 
 ---
 
-## 17.3 期限状態はAPIレスポンスで返却する
+## 14.6 購入済み項目を削除
 
-期限状態はDBには保存しない。
-APIレスポンスで `expirationStatus` として返却する。
+```http
+DELETE /api/shopping-list-items/purchased
+```
 
-例：
+---
+
+# 15. API詳細設計：ダッシュボードAPI
+
+## 15.1 集計情報取得
+
+```http
+GET /api/dashboard/summary
+```
+
+### レスポンス例
 
 ```json
 {
-  "id": 1,
-  "name": "卵",
-  "expirationDate": "2026-06-10",
-  "expirationStatus": "通常"
+  "weeklySavedCount": 15,
+  "lastWeekSavedCount": 12,
+  "weeklySavedRate": 25,
+  "monthlyConsumedCount": 85,
+  "monthlyDisposedCount": 15,
+  "consumptionRate": 85,
+  "disposalRate": 15
 }
 ```
 
-期限状態の判定は以下の通りとする。
+---
 
-| 状態   | 判定条件                              |
-| ---- | --------------------------------- |
-| 期限切れ | `expirationDate < 今日`             |
-| 期限間近 | `今日 <= expirationDate <= 今日 + 3日` |
-| 通常   | `expirationDate > 今日 + 3日`        |
-| 未設定  | `expirationDate == null`          |
+## 15.2 最近の廃棄履歴取得
+
+```http
+GET /api/dashboard/recent-disposals
+```
 
 ---
 
-## 17.4 在庫切れ状態はAPIレスポンスで返却してもよい
+## 15.3 月別消費・廃棄グラフ用データ取得
 
-在庫切れ状態もDBには保存しない。
-必要に応じてAPIレスポンスで `stockStatus` として返却する。
+```http
+GET /api/dashboard/monthly-stats
+```
 
-例：
+---
+
+## 15.4 よく廃棄される食材ランキング取得
+
+```http
+GET /api/dashboard/disposal-ranking
+```
+
+---
+
+# 16. エラーレスポンス方針
+
+## 16.1 単一エラー
 
 ```json
 {
-  "id": 1,
-  "name": "卵",
-  "quantity": 0,
-  "unit": "個",
-  "stockStatus": "在庫切れ"
+  "status": 404,
+  "error": "Not Found",
+  "message": "指定された食材が存在しません",
+  "path": "/api/ingredients/999"
 }
 ```
 
-判定は以下の通りとする。
+## 16.2 複数エラー
 
-| 状態   | 判定条件            |
-| ---- | --------------- |
-| 在庫あり | `quantity > 0`  |
-| 在庫切れ | `quantity <= 0` |
+```json
+{
+  "status": 400,
+  "error": "Bad Request",
+  "message": "入力内容に誤りがあります",
+  "path": "/api/ingredients",
+  "errors": [
+    {
+      "field": "name",
+      "message": "食材名を入力してください"
+    }
+  ]
+}
+```
+
+## 16.3 HTTPステータス
+
+| ステータス | 使用場面 |
+|---:|---|
+| 200 | 正常に取得・更新・削除できた |
+| 201 | 正常に登録できた |
+| 400 | 入力チェックエラー |
+| 401 | 未認証 |
+| 403 | 権限なし |
+| 404 | 指定されたデータが存在しない |
+| 409 | 重複、在庫超過などの競合 |
+| 413 | ファイルサイズ超過 |
+| 415 | 対応していないファイル形式 |
+| 500 | サーバー内部エラー |
 
 ---
 
-## 17.5 JdbcTemplateでの実装方針
+# 17. Controller構成案
 
-本アプリではJdbcTemplateを使用するため、RepositoryクラスにSQLを記述する。
+| Controller | 担当API |
+|---|---|
+| AuthController | 認証API |
+| UserController | ユーザーAPI |
+| FileController | 画像アップロードAPI |
+| IngredientController | 食材API |
+| CategoryController | カテゴリAPI |
+| StorageLocationController | 保存場所API |
+| ConsumptionLogController | 消費API |
+| DisposalLogController | 廃棄API |
+| IngredientTemplateController | 食材テンプレートAPI |
+| RecipeController | レシピAPI |
+| ShoppingListItemController | 買い物リストAPI |
+| DashboardController | ダッシュボードAPI |
 
-構成例：
+---
+
+# 18. 実装順序
+
+## 18.1 第1段階：認証・共通基盤
+
+| 順番 | 実装内容 |
+|---:|---|
+| 1 | ユーザー登録 |
+| 2 | ログイン |
+| 3 | JWT認証処理 |
+| 4 | ログイン中ユーザー取得 |
+| 5 | ログアウト |
+| 6 | 画像アップロード |
+
+---
+
+## 18.2 第2段階：マスタ・食材管理
+
+| 順番 | 実装内容 |
+|---:|---|
+| 1 | カテゴリ一覧取得 |
+| 2 | 保存場所一覧取得 |
+| 3 | 食材登録 |
+| 4 | 食材一覧取得 |
+| 5 | 食材詳細取得 |
+| 6 | 食材更新 |
+| 7 | 食材削除 |
+| 8 | 最近登録した食材取得 |
+
+---
+
+## 18.3 第3段階：消費・廃棄・買い物リスト
+
+| 順番 | 実装内容 |
+|---:|---|
+| 1 | 消費登録 |
+| 2 | 廃棄登録 |
+| 3 | 期限間近食材取得 |
+| 4 | 在庫切れ食材取得 |
+| 5 | 買い物リスト一覧取得 |
+| 6 | 買い物リスト追加 |
+| 7 | 購入済み状態更新 |
+| 8 | 買い物リスト削除 |
+
+---
+
+## 18.4 第4段階：テンプレート・レシピ
+
+| 順番 | 実装内容 |
+|---:|---|
+| 1 | テンプレート一覧取得 |
+| 2 | テンプレート登録 |
+| 3 | テンプレートから食材追加 |
+| 4 | レシピ一覧取得 |
+| 5 | レシピ詳細取得 |
+| 6 | レシピ登録 |
+| 7 | レシピから買い物リスト追加 |
+
+---
+
+## 18.5 第5段階：ダッシュボード・設定
+
+| 順番 | 実装内容 |
+|---:|---|
+| 1 | 集計情報取得 |
+| 2 | 最近の廃棄履歴取得 |
+| 3 | ユーザー設定取得 |
+| 4 | ユーザー設定更新 |
+| 5 | 月別消費・廃棄グラフ用データ取得 |
+
+---
+
+# 19. 設計上の補足
+
+---
+
+## 19.1 ユーザーごとにデータを分ける
+
+ログイン機能を実装するため、食材、レシピ、買い物リスト、テンプレート、ログ情報はユーザーごとに管理する。
+
+そのため、DB設計では以下の主要テーブルに `user_id` を持たせる。
+
+- ingredients
+- consumption_logs
+- disposal_logs
+- ingredient_templates
+- recipes
+- shopping_list_items
+- uploaded_files
+- user_settings
+
+---
+
+## 19.2 画像はDBに直接保存しない
+
+画像ファイルそのものはDBに保存しない。
+
+DBには画像のパスまたはURLを保存する。
+
+例：
 
 ```text
-repository/
-├─ IngredientRepository.java
-├─ CategoryRepository.java
-├─ StorageLocationRepository.java
-├─ ConsumptionLogRepository.java
-├─ DisposalLogRepository.java
-├─ RecipeRepository.java
-├─ IngredientTemplateRepository.java
-├─ ShoppingListRepository.java
-└─ DashboardRepository.java
+/images/recipes/roast-vegetables.jpg
+/images/ingredients/milk.jpg
+/images/users/user-1.png
 ```
-
-Serviceクラスでは、複数テーブルをまたぐ処理やトランザクションを担当する。
-
-特に以下の処理ではService層で `@Transactional` を使用する。
-
-* 消費登録
-* 廃棄登録
-* レシピ登録
-* レシピ更新
-* テンプレートから食材追加
 
 ---
 
-## 17.6 研修開発での優先方針
+## 19.3 JWTはフロント側で保持する
 
-本アプリは3週間の研修開発を想定しているため、以下の方針で実装する。
+ログイン成功時に返却されたJWTは、React側で保持する。
 
-1. API設計は全体分を決めておく。
-2. 実装は優先度Aから行う。
-3. レシピ提案は高度なロジックにせず、食材名の一致で判定する。
-4. ダッシュボードはログテーブルから集計する。
-5. ユーザー管理は今回のスコープ外とする。
-6. 消費・廃棄は必ず在庫更新とセットで処理する。
+保存場所は以下のどちらかとする。
+
+| 保存場所 | 内容 |
+|---|---|
+| localStorage | 実装が簡単。ただしXSSに注意 |
+| httpOnly Cookie | 安全性が高い。ただし実装は少し複雑 |
+
+研修開発では、実装難易度を考慮して `localStorage` 管理でも可とする。
+
+---
+
+## 19.4 ログアウト処理
+
+ログアウト時は、以下を行う。
+
+1. `/api/auth/logout` を呼び出す。
+2. React側でJWTを削除する。
+3. ログイン画面へ遷移する。
+
+---
+
+## 19.5 画像アップロードの流れ
+
+画像を使う画面では、以下の流れで処理する。
+
+1. 画像アップロードAPIを呼び出す。
+2. 画像URLを受け取る。
+3. 食材登録、レシピ登録、プロフィール更新のリクエストに `imageUrl` として含める。
+
+---
+
+## 19.6 レシピ登録・更新はトランザクションで行う
+
+レシピ登録・更新では、以下の複数テーブルを同時に更新する。
+
+- recipes
+- recipe_ingredients
+- recipe_steps
+- recipe_tags
+
+途中で失敗した場合は、すべてロールバックする。
+
+---
+
+# 20. 備考
+
+本API設計書は、現在の画面設計に存在する機能をすべて実現することを前提としている。
+
+そのため、以下の機能も実装対象とする。
+
+- ログイン
+- ログアウト
+- ユーザー登録
+- ユーザー設定
+- 画像アップロード
+- ユーザー別データ管理
 
 以上。
